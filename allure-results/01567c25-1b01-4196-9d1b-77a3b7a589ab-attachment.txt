@@ -1,0 +1,13 @@
+请求方法: POST
+请求URL: https://sztest.haoshitong.com:28443/api/v1/department/list
+
+请求头:
+{
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2OTgyNzE4OTE1Nn0=.b2d9018f9efc540b292ef323e83fd2d4f95cf7a16c8a441b1f35ffed3c77e64e",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+
+实际请求体:
+{}

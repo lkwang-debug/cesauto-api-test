@@ -1,0 +1,4424 @@
+2025-11-13 11:29:53,667 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 11:32:46,569 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 11:32:46,887 - APITest - INFO - 生成认证信息成功，时间戳: 1763004766887
+2025-11-13 11:32:46,888 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 11:32:46,888 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNDc2Njg4N30=.3456f99f1061fac1b3cf014c0f4dd80b0974606629735dd25153c8d31eeccdde",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:32:46,986 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:32:46,993 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25009,
+    "size": 10,
+    "current": 1,
+    "pages": 2501
+  }
+}
+2025-11-13 11:32:46,995 - APITest - INFO - 开始提取响应数据
+2025-11-13 11:32:46,996 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 11:32:46,996 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:32:46,996 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 11:32:46,996 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 11:32:46,996 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 11:32:47,036 - APITest - INFO - 生成认证信息成功，时间戳: 1763004767036
+2025-11-13 11:32:47,036 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 11:32:47,036 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNDc2NzAzNn0=.c58d1d5faef84b1119af597d0440123073e78d01f939c83ffb08c1701725ffec",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:32:47,170 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:32:47,170 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "parentDepartId",
+      "message": "must not be null"
+    },
+    {
+      "field": "departName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 11:32:47,171 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:32:47,172 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 11:32:47,252 - APITest - INFO - 生成认证信息成功，时间戳: 1763004767252
+2025-11-13 11:32:47,252 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 11:32:47,252 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNDc2NzI1Mn0=.11d37dd1547b6478f7af7c017306572229be6f7e3987c373e4d7859222b5eb6d",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:32:47,256 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:32:47,256 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "departName",
+      "message": "must not be blank"
+    },
+    {
+      "field": "parentDepartId",
+      "message": "must not be null"
+    }
+  ]
+}
+2025-11-13 11:32:47,257 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:32:47,257 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 11:32:47,266 - APITest - INFO - 生成认证信息成功，时间戳: 1763004767266
+2025-11-13 11:32:47,266 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 11:32:47,266 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNDc2NzI2Nn0=.9d2270e7a10334ec5a4e52699567f983b7337457f2810498b360ce37bbb778c2",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:32:47,266 - APITest - INFO - 请求体: {
+  "userName": "${random chinese_32}",
+  "password": "admin123"
+}
+2025-11-13 11:32:47,271 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:32:47,271 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "userName",
+      "message": "The user name can only contain Chinese, English uppercase and lowercase, numbers and underscores with a length of 1-32 bits"
+    }
+  ]
+}
+2025-11-13 11:32:47,271 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:32:47,271 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 11:32:47,279 - APITest - INFO - 生成认证信息成功，时间戳: 1763004767280
+2025-11-13 11:32:47,279 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 11:32:47,279 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNDc2NzI4MH0=.a60d38c958dac89a82d1d0692f16bd4b7f101889217837953e400abc72f4b3f4",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:32:47,279 - APITest - INFO - 请求体: {
+  "userName": "null",
+  "password": "admin123"
+}
+2025-11-13 11:32:47,286 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:32:47,286 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000264,
+    "userName": "null",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "null",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 11:32:47,286 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 11:32:47,287 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 9003, 实际 0
+2025-11-13 11:55:32,326 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 11:55:32,635 - APITest - INFO - 生成认证信息成功，时间戳: 1763006132636
+2025-11-13 11:55:32,635 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 11:55:32,635 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjEzMjYzNn0=.509b1fad93f486b5a6f328d35c13beb734c001360bda39d8c76f89f24cb81edc",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:55:32,690 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:55:32,690 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25009,
+    "size": 10,
+    "current": 1,
+    "pages": 2501
+  }
+}
+2025-11-13 11:55:32,693 - APITest - INFO - 开始提取响应数据
+2025-11-13 11:55:32,693 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 11:55:32,694 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:55:32,694 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 11:55:32,694 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 11:55:32,694 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 11:55:32,733 - APITest - INFO - 生成随机字符串[chinese]: 新樾嚏井救绥红米茉讧瞥囔擞瘼肩镁枥骣客拒萨慕桑叮准度撮模器尴馀磲
+2025-11-13 11:55:32,733 - APITest - INFO - 生成认证信息成功，时间戳: 1763006132733
+2025-11-13 11:55:32,733 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 11:55:32,734 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjEzMjczM30=.125ea31f8124a387f40c570576b4d004dbaf9dbaa7b48fb5439cb154617add85",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:55:32,734 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "新樾嚏井救绥红米茉讧瞥囔擞瘼肩镁枥骣客拒萨慕桑叮准度撮模器尴馀磲"
+}
+2025-11-13 11:55:32,781 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:55:32,782 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25010
+  }
+}
+2025-11-13 11:55:32,783 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:55:32,783 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 11:55:32,783 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 11:55:32,783 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 11:55:32,787 - APITest - INFO - 生成认证信息成功，时间戳: 1763006132788
+2025-11-13 11:55:32,787 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 11:55:32,788 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjEzMjc4OH0=.75eb3f9d1f49f3b55409999a2e62efb5e104869e07df6b634189004ed830dfed",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:55:32,788 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "null"
+}
+2025-11-13 11:55:32,807 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:55:32,808 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25011
+  }
+}
+2025-11-13 11:55:32,808 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:55:32,808 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 11:55:32,809 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 11:55:32,809 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 11:55:32,812 - APITest - INFO - 生成认证信息成功，时间戳: 1763006132813
+2025-11-13 11:55:32,812 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 11:55:32,812 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjEzMjgxM30=.2607837442055d028acb4e6bc3835e426f4551959398660cdfc2d3dae56994cc",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:55:32,812 - APITest - INFO - 请求体: {
+  "userName": "${chinese_username}",
+  "password": "admin123"
+}
+2025-11-13 11:55:32,816 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:55:32,816 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "userName",
+      "message": "The user name can only contain Chinese, English uppercase and lowercase, numbers and underscores with a length of 1-32 bits"
+    }
+  ]
+}
+2025-11-13 11:55:32,816 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 11:55:32,817 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 11:55:32,893 - APITest - INFO - 生成认证信息成功，时间戳: 1763006132894
+2025-11-13 11:55:32,893 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 11:55:32,893 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjEzMjg5NH0=.fc33c38bd8b1b0b77e45f365c9c76c042ec10602c3c9368e1962ece43509c6f3",
+  "Content-Type": "application/json"
+}
+2025-11-13 11:55:32,893 - APITest - INFO - 请求体: {
+  "userName": "null",
+  "password": "admin123"
+}
+2025-11-13 11:55:32,901 - APITest - INFO - 响应状态码: 200
+2025-11-13 11:55:32,902 - APITest - INFO - 响应内容: {
+  "code": "1001",
+  "msg": "用户名已存在",
+  "data": null
+}
+2025-11-13 11:55:32,902 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 11:55:32,902 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 9003, 实际 1001
+2025-11-13 12:01:43,028 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 12:01:43,335 - APITest - INFO - 生成认证信息成功，时间戳: 1763006503335
+2025-11-13 12:01:43,336 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 12:01:43,336 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjUwMzMzNX0=.0e69611f4eae9dfdaa580e7d3eeec45d60a84d40dadd062a02eefa8a782a052a",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:01:43,387 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:01:43,387 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25011,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 12:01:43,389 - APITest - INFO - 开始提取响应数据
+2025-11-13 12:01:43,389 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 12:01:43,390 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:01:43,390 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:01:43,390 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:01:43,390 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:01:43,394 - APITest - INFO - 生成随机字符串[chinese]: 蹴谳浼黧味廊悖哝奋耿缅止匏咳拭恐瞒少瞰落财哦咐却穹摇贽磙胰寸斓银
+2025-11-13 12:01:43,394 - APITest - INFO - 生成认证信息成功，时间戳: 1763006503395
+2025-11-13 12:01:43,394 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:01:43,395 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjUwMzM5NX0=.62a72d5865232b4baee9535fb51b7bfb4045a2b20b6b911fc2e909ecac5248e9",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:01:43,395 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "蹴谳浼黧味廊悖哝奋耿缅止匏咳拭恐瞒少瞰落财哦咐却穹摇贽磙胰寸斓银"
+}
+2025-11-13 12:01:43,416 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:01:43,416 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25012
+  }
+}
+2025-11-13 12:01:43,416 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:01:43,417 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:01:43,417 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:01:43,417 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:01:43,420 - APITest - INFO - 生成认证信息成功，时间戳: 1763006503421
+2025-11-13 12:01:43,420 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:01:43,420 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjUwMzQyMX0=.0e7d67cb9f32f0379950c22cd4f8d724a1f2d9410bebb0c15ac4d5808745ae81",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:01:43,420 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "null"
+}
+2025-11-13 12:01:43,439 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:01:43,439 - APITest - INFO - 响应内容: {
+  "code": "2006",
+  "msg": "Department name already exists under the peer node",
+  "data": null
+}
+2025-11-13 12:01:43,440 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:01:43,441 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 2006
+2025-11-13 12:01:43,520 - APITest - INFO - 生成认证信息成功，时间戳: 1763006503521
+2025-11-13 12:01:43,520 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:01:43,521 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjUwMzUyMX0=.a986a30026758cbb17fd218bd4746adbead606cfbaeba73ff252914309f60af9",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:01:43,521 - APITest - INFO - 请求体: {
+  "userName": "测试用户中文",
+  "password": "admin123"
+}
+2025-11-13 12:01:43,529 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:01:43,529 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000265,
+    "userName": "测试用户中文",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "测试用户中文",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 12:01:43,529 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:01:43,529 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:01:43,529 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:01:43,529 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:01:43,532 - APITest - INFO - 生成认证信息成功，时间戳: 1763006503532
+2025-11-13 12:01:43,532 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:01:43,532 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjUwMzUzMn0=.fac26e8ff749a753022586811e1c0d13f875de403bda5b5e5101b2edfaa84333",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:01:43,532 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 12:01:43,536 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:01:43,536 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "userName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 12:01:43,537 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 12:01:43,537 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 12:01:43,537 - APITest - ERROR - 断言失败: 字段[msg] 断言失败: 期望 非法的数据格式，参数没有经过校验, 实际 Illegal data format, parameters have not been verified
+2025-11-13 12:03:48,426 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 12:03:48,747 - APITest - INFO - 生成认证信息成功，时间戳: 1763006628747
+2025-11-13 12:03:48,747 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 12:03:48,747 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjYyODc0N30=.ebe74ff4ae9659939543e07231effcca98ab8ebfaaf805fac9e769a1aaaca9d3",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:03:48,784 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:03:48,784 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25012,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 12:03:48,787 - APITest - INFO - 开始提取响应数据
+2025-11-13 12:03:48,787 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 12:03:48,788 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:03:48,788 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:03:48,788 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:03:48,788 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:03:48,792 - APITest - INFO - 生成随机字符串[chinese]: 洫沛鞋钦霈勃璃暗砺廷鹬反逯洽弃洹膛膂今奘艳鸥昼滚享慝愁吞赅豺膜
+2025-11-13 12:03:48,792 - APITest - INFO - 生成认证信息成功，时间戳: 1763006628793
+2025-11-13 12:03:48,792 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:03:48,792 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjYyODc5M30=.6ae9a348c447e998d9913d80cc4c33b02f228832e082cb64f220227ab8a78b46",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:03:48,792 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "洫沛鞋钦霈勃璃暗砺廷鹬反逯洽弃洹膛膂今奘艳鸥昼滚享慝愁吞赅豺膜"
+}
+2025-11-13 12:03:48,812 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:03:48,812 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25013
+  }
+}
+2025-11-13 12:03:48,813 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:03:48,813 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:03:48,813 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:03:48,813 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:03:48,816 - APITest - INFO - 生成认证信息成功，时间戳: 1763006628817
+2025-11-13 12:03:48,816 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:03:48,816 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjYyODgxN30=.5876176eb3f4feff3230e0698a754a74f6f6265bf915906c98f9857e33899d04",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:03:48,816 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 12:03:48,819 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:03:48,820 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "departName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 12:03:48,820 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:03:48,820 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 12:03:48,895 - APITest - INFO - 生成认证信息成功，时间戳: 1763006628896
+2025-11-13 12:03:48,895 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:03:48,895 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjYyODg5Nn0=.6f65e9f681c2c6ac017ac151977608d0ab372e78d8740dec302ab89035331d3f",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:03:48,896 - APITest - INFO - 请求体: {
+  "userName": "测试用户中文",
+  "password": "admin123"
+}
+2025-11-13 12:03:48,903 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:03:48,903 - APITest - INFO - 响应内容: {
+  "code": "1001",
+  "msg": "用户名已存在",
+  "data": null
+}
+2025-11-13 12:03:48,904 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:03:48,904 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 1001
+2025-11-13 12:03:48,912 - APITest - INFO - 生成认证信息成功，时间戳: 1763006628913
+2025-11-13 12:03:48,912 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:03:48,913 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjYyODkxM30=.71255b452fd9830a19dc1567677c060300bb61456867297cb96375739c813f67",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:03:48,913 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 12:03:48,916 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:03:48,917 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "userName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 12:03:48,917 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 12:03:48,917 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 12:03:48,917 - APITest - ERROR - 断言失败: 字段[msg] 断言失败: 期望 非法的数据格式，参数没有经过校验, 实际 Illegal data format, parameters have not been verified
+2025-11-13 12:05:47,489 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 12:05:47,795 - APITest - INFO - 生成认证信息成功，时间戳: 1763006747795
+2025-11-13 12:05:47,795 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 12:05:47,795 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjc0Nzc5NX0=.33c86afad0a34319e4ba245669ce76f4c92b178868671806b0d81948bf184ac5",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:05:47,848 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:05:47,848 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25013,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 12:05:47,850 - APITest - INFO - 开始提取响应数据
+2025-11-13 12:05:47,850 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 12:05:47,851 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:05:47,851 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:05:47,851 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:05:47,851 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:05:47,854 - APITest - INFO - 生成认证信息成功，时间戳: 1763006747854
+2025-11-13 12:05:47,854 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:05:47,854 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjc0Nzg1NH0=.f327d71bd1678b378cb53b20b070769929f4f5b0123ae1e3e7cbb305603b78b7",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:05:47,854 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "测试1"
+}
+2025-11-13 12:05:47,877 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:05:47,877 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25014
+  }
+}
+2025-11-13 12:05:47,878 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:05:47,878 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:05:47,878 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:05:47,878 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:05:47,881 - APITest - INFO - 生成认证信息成功，时间戳: 1763006747881
+2025-11-13 12:05:47,881 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:05:47,881 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjc0Nzg4MX0=.ff00cd775034bf235a4de67116eafae8aed54bd0d860d7f98e5bc73e3f690051",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:05:47,881 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 12:05:47,885 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:05:47,885 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "departName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 12:05:47,886 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:05:47,886 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 12:05:47,971 - APITest - INFO - 生成认证信息成功，时间戳: 1763006747971
+2025-11-13 12:05:47,971 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:05:47,971 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjc0Nzk3MX0=.d6aa871e752885749846868bdc4a16c6df58dbba0f5f7442465e4f725224be53",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:05:47,971 - APITest - INFO - 请求体: {
+  "userName": "测试用户中文1",
+  "password": "admin123"
+}
+2025-11-13 12:05:47,978 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:05:47,978 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000266,
+    "userName": "测试用户中文1",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "测试用户中文1",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 12:05:47,978 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:05:47,978 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:05:47,978 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:05:47,978 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:05:47,981 - APITest - INFO - 生成认证信息成功，时间戳: 1763006747982
+2025-11-13 12:05:47,981 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:05:47,981 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNjc0Nzk4Mn0=.3c04900ec5aa360811315db2b278cdfba753d9a3601a9034b9b1584c8223d90d",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:05:47,981 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 12:05:47,984 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:05:47,985 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "Illegal data format, parameters have not been verified",
+  "data": [
+    {
+      "field": "userName",
+      "message": "must not be blank"
+    }
+  ]
+}
+2025-11-13 12:05:47,985 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 12:05:47,985 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 12:05:47,985 - APITest - ERROR - 断言失败: 字段[msg] 断言失败: 期望 非法的数据格式，参数没有经过校验, 实际 Illegal data format, parameters have not been verified
+2025-11-13 12:12:00,143 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 12:12:00,448 - APITest - INFO - 生成认证信息成功，时间戳: 1763007120449
+2025-11-13 12:12:00,449 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 12:12:00,449 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNzEyMDQ0OX0=.b6f5fdf4b1c62a6f609ae7f854a13427f183c9cec7881e8bd3c7a94fc9ed3b0c",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:12:01,459 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:12:01,462 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25014,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 12:12:01,463 - APITest - INFO - 开始提取响应数据
+2025-11-13 12:12:01,463 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 12:12:01,464 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:12:01,464 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:12:01,464 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:12:01,464 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:12:01,467 - APITest - INFO - 生成认证信息成功，时间戳: 1763007121468
+2025-11-13 12:12:01,467 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:12:01,467 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNzEyMTQ2OH0=.c056448d522b1320ee5b728ae3064afc32db184da7d68c28178e0247ecfe9c8a",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:12:01,467 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "测试2"
+}
+2025-11-13 12:12:01,487 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:12:01,488 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25015
+  }
+}
+2025-11-13 12:12:01,489 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:12:01,489 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:12:01,490 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:12:01,490 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:12:01,495 - APITest - INFO - 生成认证信息成功，时间戳: 1763007121496
+2025-11-13 12:12:01,495 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 12:12:01,495 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNzEyMTQ5Nn0=.b8b1f0f9e92cccaec7d6238dc42bc384f7a34256fb60da21c75e9cf82e9b3238",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:12:01,495 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 12:12:01,499 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:12:01,499 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 12:12:01,500 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:12:01,500 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 12:12:01,580 - APITest - INFO - 生成认证信息成功，时间戳: 1763007121580
+2025-11-13 12:12:01,580 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:12:01,580 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNzEyMTU4MH0=.f64cd573dfdf39afb02eb24e21c38e5d375fe10b716ead6ec4361f3b5fe7a64f",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:12:01,580 - APITest - INFO - 请求体: {
+  "userName": "测试用户中文1111",
+  "password": "admin123"
+}
+2025-11-13 12:12:01,589 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:12:01,589 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000275,
+    "userName": "测试用户中文1111",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "测试用户中文1111",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 12:12:01,589 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 12:12:01,590 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 12:12:01,590 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 12:12:01,590 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 12:12:01,594 - APITest - INFO - 生成认证信息成功，时间戳: 1763007121594
+2025-11-13 12:12:01,595 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 12:12:01,595 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAwNzEyMTU5NH0=.993bed4c9708e281bb4fcb92d2a110d6a2f5a1f0ff1a22818024aee934137d43",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 12:12:01,595 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 12:12:01,599 - APITest - INFO - 响应状态码: 200
+2025-11-13 12:12:01,600 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 12:12:01,600 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 12:12:01,600 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 12:12:01,600 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 12:12:01,600 - APITest - WARNING - 路径 'data.0.message' 在键 '0' 处未找到数据
+2025-11-13 12:12:01,600 - APITest - ERROR - 断言失败: 字段[data.0.message] 断言失败: 期望 不能为空, 实际 None
+2025-11-13 14:03:19,860 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 14:03:20,166 - APITest - INFO - 生成认证信息成功，时间戳: 1763013800167
+2025-11-13 14:03:20,166 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 14:03:20,166 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxMzgwMDE2N30=.ea309299e7d48b20919e76ed4e37cbda61a57ba0b8f40e9ad00f9e706ca05b57",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:03:20,222 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:03:20,224 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25015,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 14:03:20,225 - APITest - INFO - 开始提取响应数据
+2025-11-13 14:03:20,226 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 14:03:20,226 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:03:20,226 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 14:03:20,226 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 14:03:20,226 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:03:20,229 - APITest - INFO - 生成认证信息成功，时间戳: 1763013800229
+2025-11-13 14:03:20,229 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:03:20,230 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxMzgwMDIyOX0=.aae814e6dc5557116ddd7867e2adba576e9f57c243e5cd5acc03a22b4efaa975",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:03:20,230 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "${name_chinese_10}"
+}
+2025-11-13 14:03:20,249 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:03:20,249 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25016
+  }
+}
+2025-11-13 14:03:20,250 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:03:20,250 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 14:03:20,250 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 14:03:20,250 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:03:20,253 - APITest - INFO - 生成认证信息成功，时间戳: 1763013800253
+2025-11-13 14:03:20,253 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:03:20,253 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxMzgwMDI1M30=.b9f9331dafb4c92150e967dd9ebfcc850838a278460b324684159b6e96e17ad6",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:03:20,253 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 14:03:20,257 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:03:20,257 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:03:20,257 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:03:20,258 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:03:20,258 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:03:20,258 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:03:20,258 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:03:20,261 - APITest - INFO - 生成认证信息成功，时间戳: 1763013800261
+2025-11-13 14:03:20,261 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:03:20,261 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxMzgwMDI2MX0=.dc1dfcd080d86c5fcfec14c35087f95afe61fe9e2a36f6941cf836553f17e851",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:03:20,261 - APITest - INFO - 请求体: {
+  "userName": "${name_chinese_10}用户",
+  "password": "admin123"
+}
+2025-11-13 14:03:20,264 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:03:20,264 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "用户名称只能包含中文、英文大写和小写、数字和下划线长度为1-32位"
+    }
+  ]
+}
+2025-11-13 14:03:20,265 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:03:20,265 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:03:20,338 - APITest - INFO - 生成认证信息成功，时间戳: 1763013800339
+2025-11-13 14:03:20,338 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:03:20,338 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxMzgwMDMzOX0=.6abcb99591d257a4961697394314e1aeacf5fe82663603f72e8760b59b8f2fe7",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:03:20,338 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 14:03:20,341 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:03:20,342 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:03:20,342 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:03:20,342 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:03:20,342 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:03:20,342 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:03:20,342 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:17:42,347 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 14:17:42,660 - APITest - INFO - 生成认证信息成功，时间戳: 1763014662661
+2025-11-13 14:17:42,660 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 14:17:42,661 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNDY2MjY2MX0=.ead135d2bf6e370ba6abfad37c97df722b7d523ee0bea40d72e299ef76ce37ff",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:17:42,721 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:17:42,724 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25016,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 14:17:42,725 - APITest - INFO - 开始提取响应数据
+2025-11-13 14:17:42,725 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 14:17:42,725 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:17:42,726 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 14:17:42,726 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 14:17:42,726 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:17:42,729 - APITest - INFO - 生成认证信息成功，时间戳: 1763014662729
+2025-11-13 14:17:42,729 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:17:42,729 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNDY2MjcyOX0=.646d656270870b1374b6792de94e12721c1ea2698071a09a894e236a735414c8",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:17:42,729 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": "${name_mixed_10}"
+}
+2025-11-13 14:17:42,749 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:17:42,749 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25017
+  }
+}
+2025-11-13 14:17:42,750 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:17:42,750 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 14:17:42,750 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 14:17:42,750 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:17:42,753 - APITest - INFO - 生成认证信息成功，时间戳: 1763014662754
+2025-11-13 14:17:42,753 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:17:42,753 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNDY2Mjc1NH0=.6b461608a0219a0e617f6d081bad9d1e54722e9c92e2390f6875a21a3de7bb58",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:17:42,753 - APITest - INFO - 请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 14:17:42,757 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:17:42,757 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:17:42,757 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:17:42,757 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:17:42,758 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:17:42,758 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:17:42,758 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:17:42,761 - APITest - INFO - 生成认证信息成功，时间戳: 1763014662762
+2025-11-13 14:17:42,761 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:17:42,761 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNDY2Mjc2Mn0=.6337f2cd4facf1ac78fe4d974c1517513239c29903b8784f82bd77ab534e5d0d",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:17:42,761 - APITest - INFO - 请求体: {
+  "userName": "${name_chinese_10}用户",
+  "password": "admin123"
+}
+2025-11-13 14:17:42,764 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:17:42,765 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "用户名称只能包含中文、英文大写和小写、数字和下划线长度为1-32位"
+    }
+  ]
+}
+2025-11-13 14:17:42,765 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:17:42,765 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:17:42,840 - APITest - INFO - 生成认证信息成功，时间戳: 1763014662841
+2025-11-13 14:17:42,840 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:17:42,840 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNDY2Mjg0MX0=.71116560a13129f0a2c8599055453d9b324bcd733d7fc34fc3ec74517370062c",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:17:42,840 - APITest - INFO - 请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 14:17:42,857 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:17:42,857 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:17:42,857 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:17:42,857 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:17:42,858 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:17:42,858 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:17:42,858 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:37:29,425 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 14:37:29,729 - APITest - INFO - 生成认证信息成功，时间戳: 1763015849729
+2025-11-13 14:37:29,729 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 14:37:29,729 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNTg0OTcyOX0=.ba5501c9307a9c1ae053cdac0d1fc8a854a2554d8bb32334e490be53691491db",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:37:29,764 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:37:29,765 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:37:29,766 - APITest - INFO - 开始提取响应数据
+2025-11-13 14:37:29,766 - APITest - INFO - 提取变量成功: parentDepartId = False
+2025-11-13 14:37:29,767 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:37:29,767 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:37:29,844 - APITest - INFO - 生成认证信息成功，时间戳: 1763015849844
+2025-11-13 14:37:29,844 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:37:29,844 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNTg0OTg0NH0=.5a0b71f4a95660e895b18283586981bcbd97117c6833bb1d47b7db0ba05cb691",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:37:29,844 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "False",
+  "departName": "${name_mixed_10}"
+}
+2025-11-13 14:37:29,849 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:37:29,850 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:37:29,850 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:37:29,850 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:37:29,858 - APITest - INFO - 生成认证信息成功，时间戳: 1763015849858
+2025-11-13 14:37:29,858 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:37:29,859 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNTg0OTg1OH0=.1e43bef250c24f6fa60c514574e94f72e3cf84e46a4f7836fdb45984a57472e8",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:37:29,859 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "False",
+  "departName": null
+}
+2025-11-13 14:37:29,862 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:37:29,862 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:37:29,863 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:37:29,863 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:37:29,863 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:37:29,864 - APITest - WARNING - JSONPath '$.data[0].message' 未找到匹配的数据
+2025-11-13 14:37:29,864 - APITest - ERROR - 断言失败: 字段[$.data[0].message] 断言失败: 期望 不能为空, 实际 None
+2025-11-13 14:37:29,872 - APITest - INFO - 生成认证信息成功，时间戳: 1763015849872
+2025-11-13 14:37:29,872 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:37:29,872 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNTg0OTg3Mn0=.a6933dc90771eb9f994f1f76304d1a2b510da85a2e4de91d7c53edc7165a10fd",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:37:29,873 - APITest - INFO - 实际请求体: {
+  "userName": "${name_chinese_10}用户",
+  "password": "admin123"
+}
+2025-11-13 14:37:29,876 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:37:29,877 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "用户名称只能包含中文、英文大写和小写、数字和下划线长度为1-32位"
+    }
+  ]
+}
+2025-11-13 14:37:29,878 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:37:29,879 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:37:29,888 - APITest - INFO - 生成认证信息成功，时间戳: 1763015849888
+2025-11-13 14:37:29,889 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:37:29,889 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNTg0OTg4OH0=.33ebf72dde04f10d55c833d457640d771177d7f6ed40533ba4592fb7a921e0bc",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:37:29,889 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 14:37:29,892 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:37:29,892 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:37:29,893 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:37:29,893 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:37:29,893 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:37:29,894 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:37:29,894 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:43:05,048 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 14:43:05,392 - APITest - INFO - 生成认证信息成功，时间戳: 1763016185391
+2025-11-13 14:43:05,392 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 14:43:05,392 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjE4NTM5MX0=.9ee14b5f727edd72c48dee1aba888e5ca170c8980f7cca32fddceff4b7d2414f",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:43:05,463 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:43:05,464 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:43:05,466 - APITest - INFO - 开始提取响应数据
+2025-11-13 14:43:05,466 - APITest - INFO - 提取变量成功: parentDepartId = False
+2025-11-13 14:43:05,467 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:43:05,467 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:43:05,542 - APITest - INFO - 生成认证信息成功，时间戳: 1763016185542
+2025-11-13 14:43:05,542 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:43:05,543 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjE4NTU0Mn0=.32eaf8790520a6f5c56eaf1ffc1f93ddd82ab0b790b763fd4ef312ee4219ee02",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:43:05,543 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "False",
+  "departName": "${name_mixed_10}"
+}
+2025-11-13 14:43:05,556 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:43:05,556 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:43:05,557 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:43:05,557 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:43:05,566 - APITest - INFO - 生成认证信息成功，时间戳: 1763016185566
+2025-11-13 14:43:05,566 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:43:05,566 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjE4NTU2Nn0=.2465c5e980f89a8655f3502e3cc75c3dc47a76b9b46b023e4565ab50b2ebc41a",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:43:05,566 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "False",
+  "departName": null
+}
+2025-11-13 14:43:05,575 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:43:05,575 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:43:05,575 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:43:05,576 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:43:05,576 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:43:05,576 - APITest - WARNING - JSONPath '$.data[0].message' 未找到匹配的数据
+2025-11-13 14:43:05,576 - APITest - ERROR - 断言失败: 字段[$.data[0].message] 断言失败: 期望 不能为空, 实际 None
+2025-11-13 14:43:05,584 - APITest - INFO - 生成认证信息成功，时间戳: 1763016185585
+2025-11-13 14:43:05,585 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:43:05,585 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjE4NTU4NX0=.24b87cfc4e819d7dfdae45428ca7618ad9fa092e40b6aca3b9a674365b3a81cf",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:43:05,585 - APITest - INFO - 实际请求体: {
+  "userName": "${name_chinese_10}用户",
+  "password": "admin123"
+}
+2025-11-13 14:43:05,643 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:43:05,643 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "用户名称只能包含中文、英文大写和小写、数字和下划线长度为1-32位"
+    }
+  ]
+}
+2025-11-13 14:43:05,645 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:43:05,645 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:43:05,655 - APITest - INFO - 生成认证信息成功，时间戳: 1763016185656
+2025-11-13 14:43:05,656 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:43:05,656 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjE4NTY1Nn0=.c1e7194f4853c3d3b12ccf028767aea59f49fccb4bb11fd8cfbbe943ff04137d",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:43:05,656 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 14:43:05,668 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:43:05,668 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:43:05,669 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:43:05,669 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:43:05,669 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:43:05,669 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:43:05,669 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:48:37,943 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 14:48:38,243 - APITest - INFO - 生成认证信息成功，时间戳: 1763016518244
+2025-11-13 14:48:38,244 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 14:48:38,244 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjUxODI0NH0=.fdd3790c88ff9e88b61050feafa5ba31e117c4ec308ee028501d6097fbb16908",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:48:38,281 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:48:38,283 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:48:38,284 - APITest - INFO - 开始提取响应数据
+2025-11-13 14:48:38,284 - APITest - WARNING - 提取变量失败: parentDepartId, JSON路径: $.data.records[0].departId, 响应数据: {'code': '9003', 'msg': '非法的数据格式，参数没有经过校验', 'data': None}
+2025-11-13 14:48:38,285 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:48:38,285 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:48:38,361 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2025-11-13 14:48:38,362 - APITest - INFO - 生成认证信息成功，时间戳: 1763016518362
+2025-11-13 14:48:38,362 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2025-11-13 14:48:38,362 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:48:38,362 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjUxODM2Mn0=.315b9af54089fb8f73f4342e26160a3f99fc12eb624d6f30aeab1e62439e9dea",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:48:38,362 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "${parentDepartId}",
+  "departName": "S1Yf3jcNUm"
+}
+2025-11-13 14:48:38,370 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:48:38,371 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:48:38,371 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:48:38,371 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 14:48:38,379 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2025-11-13 14:48:38,380 - APITest - INFO - 生成认证信息成功，时间戳: 1763016518380
+2025-11-13 14:48:38,380 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2025-11-13 14:48:38,380 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 14:48:38,380 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjUxODM4MH0=.403662c076dab6ff0a241a67ab701f585cb001114cd9091e89db48b4e17d280a",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:48:38,380 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "${parentDepartId}",
+  "departName": null
+}
+2025-11-13 14:48:38,388 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:48:38,388 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": null
+}
+2025-11-13 14:48:38,389 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:48:38,390 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:48:38,390 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:48:38,390 - APITest - WARNING - JSONPath '$.data[0].message' 未找到匹配的数据
+2025-11-13 14:48:38,390 - APITest - ERROR - 断言失败: 字段[$.data[0].message] 断言失败: 期望 不能为空, 实际 None
+2025-11-13 14:48:38,399 - APITest - INFO - 生成认证信息成功，时间戳: 1763016518399
+2025-11-13 14:48:38,400 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:48:38,400 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjUxODM5OX0=.5f89e57afbc2dff85544b1f03177b34c3053ed38109fbd9016e96ea6c2410493",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:48:38,400 - APITest - INFO - 实际请求体: {
+  "userName": "阜镦慰咛互凋哟硎破搓用户",
+  "password": "admin123"
+}
+2025-11-13 14:48:38,489 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:48:38,489 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000276,
+    "userName": "阜镦慰咛互凋哟硎破搓用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "阜镦慰咛互凋哟硎破搓用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 14:48:38,490 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 14:48:38,490 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 14:48:38,490 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 14:48:38,490 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 14:48:38,493 - APITest - INFO - 生成认证信息成功，时间戳: 1763016518494
+2025-11-13 14:48:38,494 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 14:48:38,494 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNjUxODQ5NH0=.62e86babd180b0e3874ac65033716b3819e6525908a2796d15bf9aef93e31dfd",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 14:48:38,494 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 14:48:38,504 - APITest - INFO - 响应状态码: 200
+2025-11-13 14:48:38,504 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 14:48:38,504 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 14:48:38,505 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 14:48:38,505 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 14:48:38,505 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 14:48:38,505 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:07:35,379 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:07:35,694 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:07:35,695 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:07:35,695 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:07:35,695 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:07:35,695 - APITest - INFO - 生成认证信息成功，时间戳: 1763017655696
+2025-11-13 15:07:35,695 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:07:35,695 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNzY1NTY5Nn0=.6bbd6c73a439366b905f20db3851369ebb7834f3314abaa53eff79104193c286",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:07:35,736 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:07:35,737 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25018,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 15:07:35,739 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:07:35,740 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:07:35,740 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:07:35,740 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:07:35,740 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:07:35,740 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:07:35,743 - APITest - WARNING - 变量未找到: name_mixed_10, 可用变量: ['parentDepartId']
+2025-11-13 15:07:35,744 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:07:35,744 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:07:35,744 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': '${name_mixed_10}'}
+2025-11-13 15:07:35,744 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:07:35,744 - APITest - INFO - 生成认证信息成功，时间戳: 1763017655745
+2025-11-13 15:07:35,744 - APITest - WARNING - 变量未找到: name_mixed_10, 可用变量: ['parentDepartId']
+2025-11-13 15:07:35,744 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:07:35,744 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNzY1NTc0NX0=.ac74e8fe7abb325ee62929de09bd82d9b6ca0be8f33a0f45f9b034c0e839bea0",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:07:35,744 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "${name_mixed_10}"
+}
+2025-11-13 15:07:35,764 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:07:35,764 - APITest - INFO - 响应内容: {
+  "code": "2006",
+  "msg": "部门名称在同级节点下已存在",
+  "data": null
+}
+2025-11-13 15:07:35,765 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:07:35,765 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 2006
+2025-11-13 15:07:35,843 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:07:35,843 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:07:35,843 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:07:35,843 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:07:35,843 - APITest - INFO - 生成认证信息成功，时间戳: 1763017655844
+2025-11-13 15:07:35,844 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:07:35,844 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNzY1NTg0NH0=.c225aaf8e4595369de5af0d4714a685068721bb8bddfba5e0f86495a637e1880",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:07:35,844 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:07:35,850 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:07:35,850 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:07:35,851 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:07:35,851 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:07:35,852 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:07:35,852 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:07:35,852 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:07:35,854 - APITest - WARNING - 变量未找到: name_chinese_10, 可用变量: ['parentDepartId']
+2025-11-13 15:07:35,855 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:07:35,855 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:07:35,855 - APITest - INFO - 替换后请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:07:35,855 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:07:35,855 - APITest - INFO - 生成认证信息成功，时间戳: 1763017655856
+2025-11-13 15:07:35,855 - APITest - WARNING - 变量未找到: name_chinese_10, 可用变量: ['parentDepartId']
+2025-11-13 15:07:35,855 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:07:35,855 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNzY1NTg1Nn0=.65cf28d06ce7b8921201ff689b52453aa6c338f1dbabb20e03037ca360ce44d8",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:07:35,855 - APITest - INFO - 实际请求体: {
+  "userName": "${name_chinese_10}用户",
+  "password": "admin123"
+}
+2025-11-13 15:07:35,860 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:07:35,861 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "用户名称只能包含中文、英文大写和小写、数字和下划线长度为1-32位"
+    }
+  ]
+}
+2025-11-13 15:07:35,861 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:07:35,861 - APITest - ERROR - 断言失败: 字段[code] 断言失败: 期望 0, 实际 9003
+2025-11-13 15:07:35,869 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:07:35,869 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:07:35,870 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:07:35,870 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:07:35,870 - APITest - INFO - 生成认证信息成功，时间戳: 1763017655871
+2025-11-13 15:07:35,870 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:07:35,870 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxNzY1NTg3MX0=.8d405bb0cfffa9b44546f2880b21383ed3a3dee02fb123f7ebd1630ee7512477",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:07:35,870 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:07:35,875 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:07:35,876 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:07:35,876 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:07:35,876 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:07:35,876 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:07:35,876 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:07:35,876 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:21:03,614 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:21:03,921 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:21:03,921 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:21:03,921 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:21:03,921 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:21:03,921 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:21:03,921 - APITest - INFO - 生成认证信息成功，时间戳: 1763018463922
+2025-11-13 15:21:03,922 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:21:03,922 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxODQ2MzkyMn0=.b9a0f0b5a89296106779eef8752b8e23a7852e862978efe0d22396ad7e145b2f",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:21:03,985 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:21:03,985 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25018,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 15:21:03,986 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:21:03,987 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:21:03,987 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:21:03,987 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:21:03,988 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:21:03,988 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:21:03,992 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:21:03,992 - APITest - INFO - 生成随机数据: name_mixed_10 -> JmiSMEFSXL
+2025-11-13 15:21:03,992 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 'JmiSMEFSXL'}
+2025-11-13 15:21:03,992 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:21:03,992 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:21:03,992 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 'JmiSMEFSXL'}
+2025-11-13 15:21:03,992 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:21:03,992 - APITest - INFO - 生成认证信息成功，时间戳: 1763018463992
+2025-11-13 15:21:03,992 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 'JmiSMEFSXL'}, 替换后: {'parentDepartId': '1', 'departName': 'JmiSMEFSXL'}
+2025-11-13 15:21:03,993 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:21:03,993 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxODQ2Mzk5Mn0=.01075dfb92d61bbc7b908ece512a2f270c499c0a1576f2c7f0f5af8458b1cf6f",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:21:03,993 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "JmiSMEFSXL"
+}
+2025-11-13 15:21:04,014 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:21:04,014 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25019
+  }
+}
+2025-11-13 15:21:04,015 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:21:04,015 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:21:04,015 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:21:04,015 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:21:04,018 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:21:04,018 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:21:04,018 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:21:04,018 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:21:04,018 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:21:04,018 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:21:04,018 - APITest - INFO - 生成认证信息成功，时间戳: 1763018464018
+2025-11-13 15:21:04,019 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:21:04,019 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:21:04,019 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxODQ2NDAxOH0=.4ab4ffba79aa0762a19d49573888b15f6fada871c75c45d9adee4d517eceb68a",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:21:04,019 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:21:04,024 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:21:04,025 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:21:04,025 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:21:04,025 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:21:04,025 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:21:04,025 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:21:04,025 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:21:04,029 - APITest - INFO - 生成随机数据: name_chinese_10 -> 级囚剌笈谄蘖舡跷辄兀
+2025-11-13 15:21:04,029 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '级囚剌笈谄蘖舡跷辄兀用户', 'password': 'admin123'}
+2025-11-13 15:21:04,029 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:21:04,029 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:21:04,029 - APITest - INFO - 替换后请求数据: {'userName': '级囚剌笈谄蘖舡跷辄兀用户', 'password': 'admin123'}
+2025-11-13 15:21:04,029 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:21:04,029 - APITest - INFO - 生成认证信息成功，时间戳: 1763018464030
+2025-11-13 15:21:04,029 - APITest - INFO - 替换前后对比 - 原始: {'userName': '级囚剌笈谄蘖舡跷辄兀用户', 'password': 'admin123'}, 替换后: {'userName': '级囚剌笈谄蘖舡跷辄兀用户', 'password': 'admin123'}
+2025-11-13 15:21:04,029 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:21:04,029 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxODQ2NDAzMH0=.5cfe43f90c54be8cfa356ea2ad81e3cd3f466e6867a261bb0f05d433003418c6",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:21:04,029 - APITest - INFO - 实际请求体: {
+  "userName": "级囚剌笈谄蘖舡跷辄兀用户",
+  "password": "admin123"
+}
+2025-11-13 15:21:04,036 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:21:04,036 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000277,
+    "userName": "级囚剌笈谄蘖舡跷辄兀用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "级囚剌笈谄蘖舡跷辄兀用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:21:04,037 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:21:04,037 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:21:04,037 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:21:04,037 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:21:04,040 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:21:04,040 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:21:04,040 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:21:04,040 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:21:04,040 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:21:04,040 - APITest - INFO - 生成认证信息成功，时间戳: 1763018464041
+2025-11-13 15:21:04,040 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:21:04,041 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:21:04,041 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxODQ2NDA0MX0=.fec393f9a979c1edd80ae95f03d83cb2a078845db637d997b19ff1e43ffe9f10",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:21:04,041 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:21:04,046 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:21:04,046 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:21:04,046 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:21:04,047 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:21:04,047 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:21:04,047 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:21:04,047 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:30:52,709 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:30:53,008 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:30:53,008 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:30:53,008 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:30:53,008 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:30:53,008 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:30:53,009 - APITest - INFO - 生成认证信息成功，时间戳: 1763019053009
+2025-11-13 15:30:53,009 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:30:53,009 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTA1MzAwOX0=.4f60ae9785b940a1e4654ef8235aeea13dfb234045c967502272e9986db277eb",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:30:53,075 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:30:53,076 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25019,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 15:30:53,077 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:30:53,078 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:30:53,079 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:30:53,079 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:30:53,079 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:30:53,079 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:30:53,082 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:30:53,083 - APITest - INFO - 生成随机数据: name_mixed_10 -> yoGFyumjWX
+2025-11-13 15:30:53,083 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 'yoGFyumjWX'}
+2025-11-13 15:30:53,083 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:30:53,083 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:30:53,083 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 'yoGFyumjWX'}
+2025-11-13 15:30:53,083 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:30:53,083 - APITest - INFO - 生成认证信息成功，时间戳: 1763019053083
+2025-11-13 15:30:53,083 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 'yoGFyumjWX'}, 替换后: {'parentDepartId': '1', 'departName': 'yoGFyumjWX'}
+2025-11-13 15:30:53,084 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:30:53,084 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTA1MzA4M30=.837bbaa08ba187dc2341ef341e8f45f76ca6af72df6ce7dec4fdfad20b75056b",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:30:53,084 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "yoGFyumjWX"
+}
+2025-11-13 15:30:53,106 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:30:53,106 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25020
+  }
+}
+2025-11-13 15:30:53,106 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:30:53,106 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:30:53,106 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:30:53,107 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:30:53,110 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:30:53,110 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:30:53,110 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:30:53,110 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:30:53,110 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:30:53,110 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:30:53,111 - APITest - INFO - 生成认证信息成功，时间戳: 1763019053112
+2025-11-13 15:30:53,111 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:30:53,111 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:30:53,111 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTA1MzExMn0=.a38f9bcc70e956e9668cc9bf1f3475af0079d8c69fea847f357543c7011edef6",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:30:53,111 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:30:53,116 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:30:53,117 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:30:53,117 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:30:53,117 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:30:53,117 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:30:53,118 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:30:53,118 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:30:53,121 - APITest - INFO - 生成随机数据: name_chinese_10 -> 枪亲础富员窥港赈犁周
+2025-11-13 15:30:53,121 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '枪亲础富员窥港赈犁周用户', 'password': 'admin123'}
+2025-11-13 15:30:53,122 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:30:53,122 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:30:53,122 - APITest - INFO - 替换后请求数据: {'userName': '枪亲础富员窥港赈犁周用户', 'password': 'admin123'}
+2025-11-13 15:30:53,122 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:30:53,123 - APITest - INFO - 生成认证信息成功，时间戳: 1763019053123
+2025-11-13 15:30:53,123 - APITest - INFO - 替换前后对比 - 原始: {'userName': '枪亲础富员窥港赈犁周用户', 'password': 'admin123'}, 替换后: {'userName': '枪亲础富员窥港赈犁周用户', 'password': 'admin123'}
+2025-11-13 15:30:53,123 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:30:53,123 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTA1MzEyM30=.974445098b68b5939a640e626952b0948fce2bcd3b9396b39dc2159c83e389e7",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:30:53,123 - APITest - INFO - 实际请求体: {
+  "userName": "枪亲础富员窥港赈犁周用户",
+  "password": "admin123"
+}
+2025-11-13 15:30:53,130 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:30:53,131 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000278,
+    "userName": "枪亲础富员窥港赈犁周用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "枪亲础富员窥港赈犁周用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:30:53,131 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:30:53,131 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:30:53,131 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:30:53,131 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:30:53,135 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:30:53,135 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:30:53,135 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:30:53,135 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:30:53,135 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:30:53,135 - APITest - INFO - 生成认证信息成功，时间戳: 1763019053136
+2025-11-13 15:30:53,135 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:30:53,136 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:30:53,136 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTA1MzEzNn0=.dc81b64c83d0bf455f0981996d0882498187452a58b47d03b51150871b929014",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:30:53,136 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:30:53,141 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:30:53,141 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:30:53,142 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:30:53,142 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:30:53,142 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:30:53,142 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:30:53,142 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:35:26,701 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:36:02,821 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:36:03,123 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:36:03,123 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:36:03,123 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:36:03,123 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:36:03,123 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:36:03,124 - APITest - INFO - 生成认证信息成功，时间戳: 1763019363125
+2025-11-13 15:36:03,124 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:36:03,124 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTM2MzEyNX0=.d154e16d14de2cf40d82300d621a1f681616373686c4328d68e146e5a1eaf0ae",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:36:03,197 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:36:03,198 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25020,
+    "size": 10,
+    "current": 1,
+    "pages": 2502
+  }
+}
+2025-11-13 15:36:03,199 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:36:03,199 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:36:03,199 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:36:03,200 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:36:03,200 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:36:03,200 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:36:03,203 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:36:03,203 - APITest - INFO - 生成随机数据: name_mixed_10 -> sWJn6uA0dh
+2025-11-13 15:36:03,203 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 'sWJn6uA0dh'}
+2025-11-13 15:36:03,203 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:36:03,203 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:36:03,203 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 'sWJn6uA0dh'}
+2025-11-13 15:36:03,203 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:36:03,203 - APITest - INFO - 生成认证信息成功，时间戳: 1763019363204
+2025-11-13 15:36:03,204 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 'sWJn6uA0dh'}, 替换后: {'parentDepartId': '1', 'departName': 'sWJn6uA0dh'}
+2025-11-13 15:36:03,204 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:36:03,204 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTM2MzIwNH0=.93f3f5f2ca3b704f476405b23f3b6ad2d091bcd3272211ff081012bd2b74b867",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:36:03,204 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "sWJn6uA0dh"
+}
+2025-11-13 15:36:03,262 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:36:03,262 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25021
+  }
+}
+2025-11-13 15:36:03,263 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:36:03,263 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:36:03,263 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:36:03,263 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:36:03,268 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:36:03,268 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:36:03,268 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:36:03,268 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:36:03,268 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:36:03,269 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:36:03,269 - APITest - INFO - 生成认证信息成功，时间戳: 1763019363270
+2025-11-13 15:36:03,269 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:36:03,269 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:36:03,269 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTM2MzI3MH0=.a45c370d035e503a47c8a7f36fceafcb24b6d8d2c5532dff4cfb3d045a785cef",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:36:03,269 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:36:03,274 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:36:03,274 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:36:03,274 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:36:03,275 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:36:03,275 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:36:03,275 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:36:03,275 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:36:03,279 - APITest - INFO - 生成随机数据: name_chinese_10 -> 铁咔蜩撞富殖濑羚阌砸
+2025-11-13 15:36:03,280 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '铁咔蜩撞富殖濑羚阌砸用户', 'password': 'admin123'}
+2025-11-13 15:36:03,280 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:36:03,280 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:36:03,280 - APITest - INFO - 替换后请求数据: {'userName': '铁咔蜩撞富殖濑羚阌砸用户', 'password': 'admin123'}
+2025-11-13 15:36:03,280 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:36:03,280 - APITest - INFO - 生成认证信息成功，时间戳: 1763019363281
+2025-11-13 15:36:03,280 - APITest - INFO - 替换前后对比 - 原始: {'userName': '铁咔蜩撞富殖濑羚阌砸用户', 'password': 'admin123'}, 替换后: {'userName': '铁咔蜩撞富殖濑羚阌砸用户', 'password': 'admin123'}
+2025-11-13 15:36:03,280 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:36:03,281 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTM2MzI4MX0=.ae5af00547e933bf2e6e104e6fb65c4cbc77183f5dc03f2d1be83eee3e1b0fea",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:36:03,281 - APITest - INFO - 实际请求体: {
+  "userName": "铁咔蜩撞富殖濑羚阌砸用户",
+  "password": "admin123"
+}
+2025-11-13 15:36:03,287 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:36:03,287 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000279,
+    "userName": "铁咔蜩撞富殖濑羚阌砸用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "铁咔蜩撞富殖濑羚阌砸用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:36:03,287 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:36:03,287 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:36:03,287 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:36:03,288 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:36:03,290 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:36:03,290 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:36:03,290 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:36:03,291 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:36:03,291 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:36:03,291 - APITest - INFO - 生成认证信息成功，时间戳: 1763019363292
+2025-11-13 15:36:03,291 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:36:03,291 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:36:03,291 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAxOTM2MzI5Mn0=.4ca8235426b241e0acbfad19a8952b10abca38466d8194c23a037085472d18e1",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:36:03,291 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:36:03,295 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:36:03,295 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:36:03,296 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:36:03,296 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:36:03,297 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:36:03,297 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:36:03,297 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:47:41,828 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:47:42,128 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:47:42,129 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:47:42,129 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:47:42,129 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:47:42,129 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:47:42,129 - APITest - INFO - 生成认证信息成功，时间戳: 1763020062129
+2025-11-13 15:47:42,129 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:47:42,129 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA2MjEyOX0=.56007ba470a797a26d82a163101ce8ab81f328e96a4f61bca269153818fc139c",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:47:42,189 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:47:42,190 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25021,
+    "size": 10,
+    "current": 1,
+    "pages": 2503
+  }
+}
+2025-11-13 15:47:42,191 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:47:42,192 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:47:42,192 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:47:42,192 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:47:42,192 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:47:42,192 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:47:42,195 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:47:42,195 - APITest - INFO - 生成随机数据: name_mixed_10 -> q6MqlNbekP
+2025-11-13 15:47:42,195 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 'q6MqlNbekP'}
+2025-11-13 15:47:42,196 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:47:42,196 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:47:42,196 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 'q6MqlNbekP'}
+2025-11-13 15:47:42,196 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:47:42,196 - APITest - INFO - 生成认证信息成功，时间戳: 1763020062196
+2025-11-13 15:47:42,196 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 'q6MqlNbekP'}, 替换后: {'parentDepartId': '1', 'departName': 'q6MqlNbekP'}
+2025-11-13 15:47:42,196 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:47:42,197 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA2MjE5Nn0=.3213be25360e4274908d4b4f9a5de827f18d5f8dc55fac5c978e478986dec578",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:47:42,197 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "q6MqlNbekP"
+}
+2025-11-13 15:47:42,217 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:47:42,217 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25022
+  }
+}
+2025-11-13 15:47:42,217 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:47:42,218 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:47:42,218 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:47:42,218 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:47:42,221 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:47:42,221 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:47:42,221 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:47:42,221 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:47:42,221 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:47:42,221 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:47:42,221 - APITest - INFO - 生成认证信息成功，时间戳: 1763020062222
+2025-11-13 15:47:42,221 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:47:42,222 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:47:42,222 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA2MjIyMn0=.a02771d0f28839339ac95172bf9a3bf1dc850b90586f5fba714c7ce01c3d8641",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:47:42,222 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:47:42,227 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:47:42,227 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:47:42,227 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:47:42,227 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:47:42,227 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:47:42,227 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:47:42,227 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:47:42,231 - APITest - INFO - 生成随机数据: name_chinese_10 -> 棉茁垦裰蛑梢荚艮瑚酋
+2025-11-13 15:47:42,231 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '棉茁垦裰蛑梢荚艮瑚酋用户', 'password': 'admin123'}
+2025-11-13 15:47:42,231 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:47:42,231 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:47:42,231 - APITest - INFO - 替换后请求数据: {'userName': '棉茁垦裰蛑梢荚艮瑚酋用户', 'password': 'admin123'}
+2025-11-13 15:47:42,231 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:47:42,232 - APITest - INFO - 生成认证信息成功，时间戳: 1763020062233
+2025-11-13 15:47:42,232 - APITest - INFO - 替换前后对比 - 原始: {'userName': '棉茁垦裰蛑梢荚艮瑚酋用户', 'password': 'admin123'}, 替换后: {'userName': '棉茁垦裰蛑梢荚艮瑚酋用户', 'password': 'admin123'}
+2025-11-13 15:47:42,232 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:47:42,232 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA2MjIzM30=.c0d52d7b09f319042d808abec65ed1a4b22a257972280981c6ae9ceeae2f3a3e",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:47:42,232 - APITest - INFO - 实际请求体: {
+  "userName": "棉茁垦裰蛑梢荚艮瑚酋用户",
+  "password": "admin123"
+}
+2025-11-13 15:47:42,239 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:47:42,239 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000280,
+    "userName": "棉茁垦裰蛑梢荚艮瑚酋用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "棉茁垦裰蛑梢荚艮瑚酋用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:47:42,240 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:47:42,240 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:47:42,240 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:47:42,240 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:47:42,243 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:47:42,243 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:47:42,243 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:47:42,243 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:47:42,243 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:47:42,243 - APITest - INFO - 生成认证信息成功，时间戳: 1763020062244
+2025-11-13 15:47:42,244 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:47:42,244 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:47:42,244 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA2MjI0NH0=.c02db703ed3537db2dfa2f21689c8657a82b9d016179a6b64000edda8bebf47b",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:47:42,244 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:47:42,248 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:47:42,249 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:47:42,249 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:47:42,249 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:47:42,249 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:47:42,249 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:47:42,249 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:48:18,229 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:48:18,533 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:48:18,533 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:48:18,533 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:48:18,534 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:48:18,534 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:48:18,534 - APITest - INFO - 生成认证信息成功，时间戳: 1763020098534
+2025-11-13 15:48:18,534 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:48:18,534 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA5ODUzNH0=.b324da497d33d1147ed5054d04dc75d5323a477a9a57475f36dd17ea74200076",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:48:18,574 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:48:18,574 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25022,
+    "size": 10,
+    "current": 1,
+    "pages": 2503
+  }
+}
+2025-11-13 15:48:18,576 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:48:18,576 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:48:18,576 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:48:18,577 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:48:18,577 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:48:18,577 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:48:18,580 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:48:18,580 - APITest - INFO - 生成随机数据: name_mixed_10 -> oXEKaMqoVL
+2025-11-13 15:48:18,580 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 'oXEKaMqoVL'}
+2025-11-13 15:48:18,580 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:48:18,580 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:48:18,580 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 'oXEKaMqoVL'}
+2025-11-13 15:48:18,580 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:48:18,580 - APITest - INFO - 生成认证信息成功，时间戳: 1763020098580
+2025-11-13 15:48:18,580 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 'oXEKaMqoVL'}, 替换后: {'parentDepartId': '1', 'departName': 'oXEKaMqoVL'}
+2025-11-13 15:48:18,581 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:48:18,581 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA5ODU4MH0=.89b6f5cae943b2cdf8565edeadd11fc35e81cef9c158f03f3b75a8a87add7af9",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:48:18,581 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "oXEKaMqoVL"
+}
+2025-11-13 15:48:18,602 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:48:18,602 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25023
+  }
+}
+2025-11-13 15:48:18,604 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:48:18,604 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:48:18,604 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:48:18,604 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:48:18,607 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:48:18,607 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:48:18,607 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:48:18,607 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:48:18,607 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:48:18,607 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:48:18,608 - APITest - INFO - 生成认证信息成功，时间戳: 1763020098608
+2025-11-13 15:48:18,608 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:48:18,608 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:48:18,608 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA5ODYwOH0=.36d61989e5d6e5b9292db878cd33ee2d536ea7a1678c0675af797957942953e1",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:48:18,608 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:48:18,612 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:48:18,613 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:48:18,613 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:48:18,613 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:48:18,613 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:48:18,613 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:48:18,613 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:48:18,618 - APITest - INFO - 生成随机数据: name_chinese_10 -> 浠玺嗪忤宙撂锫陔蛰菁
+2025-11-13 15:48:18,618 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '浠玺嗪忤宙撂锫陔蛰菁用户', 'password': 'admin123'}
+2025-11-13 15:48:18,618 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:48:18,618 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:48:18,618 - APITest - INFO - 替换后请求数据: {'userName': '浠玺嗪忤宙撂锫陔蛰菁用户', 'password': 'admin123'}
+2025-11-13 15:48:18,618 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:48:18,618 - APITest - INFO - 生成认证信息成功，时间戳: 1763020098618
+2025-11-13 15:48:18,619 - APITest - INFO - 替换前后对比 - 原始: {'userName': '浠玺嗪忤宙撂锫陔蛰菁用户', 'password': 'admin123'}, 替换后: {'userName': '浠玺嗪忤宙撂锫陔蛰菁用户', 'password': 'admin123'}
+2025-11-13 15:48:18,619 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:48:18,619 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA5ODYxOH0=.b4c5825b07297b0b429a4b7f822a72c98b337efd27b6154fc4fccc35c03a57df",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:48:18,619 - APITest - INFO - 实际请求体: {
+  "userName": "浠玺嗪忤宙撂锫陔蛰菁用户",
+  "password": "admin123"
+}
+2025-11-13 15:48:18,626 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:48:18,626 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000281,
+    "userName": "浠玺嗪忤宙撂锫陔蛰菁用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "浠玺嗪忤宙撂锫陔蛰菁用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:48:18,626 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:48:18,626 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:48:18,626 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:48:18,627 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:48:18,629 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:48:18,629 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:48:18,629 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:48:18,629 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:48:18,629 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:48:18,630 - APITest - INFO - 生成认证信息成功，时间戳: 1763020098630
+2025-11-13 15:48:18,630 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:48:18,630 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:48:18,630 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDA5ODYzMH0=.4ae2d04c8c2fd9ae0b34921e789fba3fdf4d2077207df331e302cca15c9e7426",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:48:18,630 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:48:18,635 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:48:18,635 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:48:18,636 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:48:18,636 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:48:18,636 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:48:18,636 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:48:18,636 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:51:59,387 - APITest - INFO - 配置文件加载成功: data/config.ini
+2025-11-13 15:51:59,687 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2025-11-13 15:51:59,687 - APITest - INFO - === 调试信息: dept_001  ===
+2025-11-13 15:51:59,687 - APITest - INFO - 原始请求数据: {}
+2025-11-13 15:51:59,688 - APITest - INFO - 替换后请求数据: {}
+2025-11-13 15:51:59,688 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:51:59,688 - APITest - INFO - 生成认证信息成功，时间戳: 1763020319689
+2025-11-13 15:51:59,688 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2025-11-13 15:51:59,688 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDMxOTY4OX0=.982efc75821ba20816bf45a262e41b10765892fcc18fd607727beb0775ed4c09",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:51:59,861 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:51:59,861 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "records": [
+      {
+        "departId": 1,
+        "departName": "4_39_3适配dm8",
+        "departDesc": "4_39_3适配dm8",
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/1/0/",
+        "parentDepartId": 0,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 1
+      },
+      {
+        "departId": 2,
+        "departName": "深圳",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/2/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 2
+      },
+      {
+        "departId": 3,
+        "departName": "湖南",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/3/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 3
+      },
+      {
+        "departId": 4,
+        "departName": "长沙",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/4/3/1/0/",
+        "parentDepartId": 3,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 4
+      },
+      {
+        "departId": 5,
+        "departName": "宝安区",
+        "departDesc": "大幅度打算",
+        "departType": "0",
+        "departLevel": "0",
+        "departPath": "/5/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 5
+      },
+      {
+        "departId": 6,
+        "departName": "福田区",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/6/2/1/0/",
+        "parentDepartId": 2,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 6
+      },
+      {
+        "departId": 7,
+        "departName": "石岩街道",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/7/5/2/1/0/",
+        "parentDepartId": 5,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 7
+      },
+      {
+        "departId": 8,
+        "departName": "测试",
+        "departDesc": "",
+        "departType": "0",
+        "departLevel": "1",
+        "departPath": "/8/7/5/2/1/0/",
+        "parentDepartId": 7,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 8
+      },
+      {
+        "departId": 9,
+        "departName": "Dept组织_n6xnnzwpoj1",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/9/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 9
+      },
+      {
+        "departId": 10,
+        "departName": "Dept组织_m5fxcxoqbg0",
+        "departDesc": null,
+        "departType": "0",
+        "departLevel": "2",
+        "departPath": "/10/1/0/",
+        "parentDepartId": 1,
+        "isFinalDepart": 0,
+        "nodeId": "280257",
+        "backUpDepartId": 10
+      }
+    ],
+    "total": 25023,
+    "size": 10,
+    "current": 1,
+    "pages": 2503
+  }
+}
+2025-11-13 15:51:59,862 - APITest - INFO - 开始提取响应数据
+2025-11-13 15:51:59,862 - APITest - INFO - 提取变量成功: parentDepartId = 1
+2025-11-13 15:51:59,863 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:51:59,863 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:51:59,864 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:51:59,864 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:51:59,869 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:51:59,869 - APITest - INFO - 生成随机数据: name_mixed_10 -> t_AFVNalyQ
+2025-11-13 15:51:59,869 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}, 替换后: {'parentDepartId': '1', 'departName': 't_AFVNalyQ'}
+2025-11-13 15:51:59,869 - APITest - INFO - === 调试信息: dept_002 ===
+2025-11-13 15:51:59,869 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}'}
+2025-11-13 15:51:59,869 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': 't_AFVNalyQ'}
+2025-11-13 15:51:59,869 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:51:59,869 - APITest - INFO - 生成认证信息成功，时间戳: 1763020319869
+2025-11-13 15:51:59,869 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': 't_AFVNalyQ'}, 替换后: {'parentDepartId': '1', 'departName': 't_AFVNalyQ'}
+2025-11-13 15:51:59,869 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:51:59,869 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDMxOTg2OX0=.5b7ca977f4a5abec11b000a22e8ee5f531712ea90aaef01bd604c36a6b8297bb",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:51:59,869 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": "t_AFVNalyQ"
+}
+2025-11-13 15:51:59,932 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:51:59,932 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "departId": 25024
+  }
+}
+2025-11-13 15:51:59,933 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:51:59,933 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:51:59,933 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:51:59,933 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:51:59,935 - APITest - INFO - 替换变量: parentDepartId -> 1
+2025-11-13 15:51:59,936 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:51:59,936 - APITest - INFO - === 调试信息: dept_003 ===
+2025-11-13 15:51:59,936 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': None}
+2025-11-13 15:51:59,936 - APITest - INFO - 替换后请求数据: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:51:59,936 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:51:59,936 - APITest - INFO - 生成认证信息成功，时间戳: 1763020319936
+2025-11-13 15:51:59,936 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '1', 'departName': None}, 替换后: {'parentDepartId': '1', 'departName': None}
+2025-11-13 15:51:59,936 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2025-11-13 15:51:59,936 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDMxOTkzNn0=.a2b1edb7b87bbf185d44ad2a35f17b1966fe578622dba6ed433a5b6fbc898655",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:51:59,936 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "1",
+  "departName": null
+}
+2025-11-13 15:51:59,971 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:51:59,971 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "departName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:51:59,972 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:51:59,972 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:51:59,972 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:51:59,972 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:51:59,972 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:51:59,974 - APITest - INFO - 生成随机数据: name_chinese_10 -> 蝮笄冀沏陶搿函淄讫经
+2025-11-13 15:51:59,974 - APITest - INFO - 替换前后对比 - 原始: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}, 替换后: {'userName': '蝮笄冀沏陶搿函淄讫经用户', 'password': 'admin123'}
+2025-11-13 15:51:59,974 - APITest - INFO - === 调试信息: user_001 ===
+2025-11-13 15:51:59,974 - APITest - INFO - 原始请求数据: {'userName': '${name_chinese_10}用户', 'password': 'admin123'}
+2025-11-13 15:51:59,974 - APITest - INFO - 替换后请求数据: {'userName': '蝮笄冀沏陶搿函淄讫经用户', 'password': 'admin123'}
+2025-11-13 15:51:59,974 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:51:59,975 - APITest - INFO - 生成认证信息成功，时间戳: 1763020319976
+2025-11-13 15:51:59,975 - APITest - INFO - 替换前后对比 - 原始: {'userName': '蝮笄冀沏陶搿函淄讫经用户', 'password': 'admin123'}, 替换后: {'userName': '蝮笄冀沏陶搿函淄讫经用户', 'password': 'admin123'}
+2025-11-13 15:51:59,975 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:51:59,975 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDMxOTk3Nn0=.dd08ab6da82bc261c09a7f7b897bf52590c29d4af7750b9badc6fb1ea7d41bb0",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:51:59,975 - APITest - INFO - 实际请求体: {
+  "userName": "蝮笄冀沏陶搿函淄讫经用户",
+  "password": "admin123"
+}
+2025-11-13 15:52:00,078 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:52:00,078 - APITest - INFO - 响应内容: {
+  "code": "0",
+  "msg": "SUCCESS",
+  "data": {
+    "userId": 1000000282,
+    "userName": "蝮笄冀沏陶搿函淄讫经用户",
+    "password": "0192023A7BBD73250516F069DF18B500",
+    "displayName": "蝮笄冀沏陶搿函淄讫经用户",
+    "sex": "0",
+    "status": null,
+    "mobile": null,
+    "telePhone": null,
+    "email": null,
+    "userLevel": null,
+    "userRight": null,
+    "departId": 1,
+    "nodeId": null,
+    "adminRole": "2",
+    "publicData": null,
+    "privateData": null
+  }
+}
+2025-11-13 15:52:00,079 - APITest - INFO - 开始执行响应断言，共 2 条断言规则
+2025-11-13 15:52:00,079 - APITest - INFO - 字段[code] 相等断言成功: 期望 0, 实际 0
+2025-11-13 15:52:00,079 - APITest - INFO - 字段[msg] 相等断言成功: 期望 SUCCESS, 实际 SUCCESS
+2025-11-13 15:52:00,079 - APITest - INFO - 所有响应断言执行完成
+2025-11-13 15:52:00,084 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:52:00,084 - APITest - INFO - === 调试信息: user_002 ===
+2025-11-13 15:52:00,084 - APITest - INFO - 原始请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:52:00,084 - APITest - INFO - 替换后请求数据: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:52:00,085 - APITest - INFO - 请求数据类型: <class 'dict'>
+2025-11-13 15:52:00,085 - APITest - INFO - 生成认证信息成功，时间戳: 1763020320085
+2025-11-13 15:52:00,085 - APITest - INFO - 替换前后对比 - 原始: {'userName': None, 'password': 'admin123'}, 替换后: {'userName': None, 'password': 'admin123'}
+2025-11-13 15:52:00,085 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/user/add
+2025-11-13 15:52:00,086 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2MzAyMDMyMDA4NX0=.13654e036659a5e66b88465fd77623ab974f73c6d17f8e2a6e7ddb35c5ff66cf",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2025-11-13 15:52:00,086 - APITest - INFO - 实际请求体: {
+  "userName": null,
+  "password": "admin123"
+}
+2025-11-13 15:52:00,101 - APITest - INFO - 响应状态码: 200
+2025-11-13 15:52:00,101 - APITest - INFO - 响应内容: {
+  "code": "9003",
+  "msg": "非法的数据格式，参数没有经过校验",
+  "data": [
+    {
+      "field": "userName",
+      "message": "不能为空"
+    }
+  ]
+}
+2025-11-13 15:52:00,101 - APITest - INFO - 开始执行响应断言，共 3 条断言规则
+2025-11-13 15:52:00,102 - APITest - INFO - 字段[code] 相等断言成功: 期望 9003, 实际 9003
+2025-11-13 15:52:00,102 - APITest - INFO - 字段[msg] 相等断言成功: 期望 非法的数据格式，参数没有经过校验, 实际 非法的数据格式，参数没有经过校验
+2025-11-13 15:52:00,102 - APITest - INFO - 字段[$.data[0].message] 相等断言成功: 期望 不能为空, 实际 不能为空
+2025-11-13 15:52:00,102 - APITest - INFO - 所有响应断言执行完成

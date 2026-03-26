@@ -1,0 +1,16 @@
+请求方法: POST
+请求URL: https://sztest.haoshitong.com:28443/api/v1/department/add
+
+请求头:
+{
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2OTgyNzIxMDUyM30=.69acae43cf03b4df3ec994031d2be129b4f5db9a35c770877778902e05e24bab",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+
+实际请求体:
+{
+  "parentDepartId": "${parentDepartId}",
+  "departName": "nV274WaaII12"
+}

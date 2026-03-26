@@ -1,0 +1,58 @@
+2026-01-31 10:39:46,889 - APITest - INFO - 配置文件加载成功: data/config.ini
+2026-01-31 10:39:49,155 - APITest - INFO - 替换前后对比 - 原始: {}, 替换后: {}
+2026-01-31 10:39:49,155 - APITest - INFO - === 调试信息: dept_001  ===
+2026-01-31 10:39:49,155 - APITest - INFO - 原始请求数据: {}
+2026-01-31 10:39:49,156 - APITest - INFO - 替换后请求数据: {}
+2026-01-31 10:39:49,156 - APITest - INFO - 请求数据类型: <class 'dict'>
+2026-01-31 10:39:49,156 - APITest - INFO - 生成认证信息成功，时间戳: 1769827189156
+2026-01-31 10:39:49,156 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/list
+2026-01-31 10:39:49,157 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2OTgyNzE4OTE1Nn0=.b2d9018f9efc540b292ef323e83fd2d4f95cf7a16c8a441b1f35ffed3c77e64e",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2026-01-31 10:40:10,241 - APITest - ERROR - POST请求发送失败: HTTPSConnectionPool(host='sztest.haoshitong.com', port=28443): Max retries exceeded with url: /api/v1/department/list (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000129413E7BE0>, 'Connection to sztest.haoshitong.com timed out. (connect timeout=None)'))
+2026-01-31 10:40:10,521 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2026-01-31 10:40:10,521 - APITest - INFO - 生成随机数据: name_mixed_10 -> nV274WaaII
+2026-01-31 10:40:10,521 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}12'}, 替换后: {'parentDepartId': '${parentDepartId}', 'departName': 'nV274WaaII12'}
+2026-01-31 10:40:10,521 - APITest - INFO - === 调试信息: dept_002 ===
+2026-01-31 10:40:10,521 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}12'}
+2026-01-31 10:40:10,522 - APITest - INFO - 替换后请求数据: {'parentDepartId': '${parentDepartId}', 'departName': 'nV274WaaII12'}
+2026-01-31 10:40:10,522 - APITest - INFO - 请求数据类型: <class 'dict'>
+2026-01-31 10:40:10,522 - APITest - INFO - 生成认证信息成功，时间戳: 1769827210523
+2026-01-31 10:40:10,522 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2026-01-31 10:40:10,522 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': 'nV274WaaII12'}, 替换后: {'parentDepartId': '${parentDepartId}', 'departName': 'nV274WaaII12'}
+2026-01-31 10:40:10,522 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2026-01-31 10:40:10,522 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2OTgyNzIxMDUyM30=.69acae43cf03b4df3ec994031d2be129b4f5db9a35c770877778902e05e24bab",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2026-01-31 10:40:10,522 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "${parentDepartId}",
+  "departName": "nV274WaaII12"
+}
+2026-01-31 10:40:31,592 - APITest - ERROR - POST请求发送失败: HTTPSConnectionPool(host='sztest.haoshitong.com', port=28443): Max retries exceeded with url: /api/v1/department/add (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000129417A4B50>, 'Connection to sztest.haoshitong.com timed out. (connect timeout=None)'))
+2026-01-31 10:40:31,656 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2026-01-31 10:40:31,656 - APITest - INFO - 生成随机数据: name_mixed_10 -> tGmOytsfvf
+2026-01-31 10:40:31,656 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}12'}, 替换后: {'parentDepartId': '${parentDepartId}', 'departName': 'tGmOytsfvf12'}
+2026-01-31 10:40:31,656 - APITest - INFO - === 调试信息: dept_003 ===
+2026-01-31 10:40:31,656 - APITest - INFO - 原始请求数据: {'parentDepartId': '${parentDepartId}', 'departName': '${name_mixed_10}12'}
+2026-01-31 10:40:31,656 - APITest - INFO - 替换后请求数据: {'parentDepartId': '${parentDepartId}', 'departName': 'tGmOytsfvf12'}
+2026-01-31 10:40:31,657 - APITest - INFO - 请求数据类型: <class 'dict'>
+2026-01-31 10:40:31,657 - APITest - INFO - 生成认证信息成功，时间戳: 1769827231658
+2026-01-31 10:40:31,657 - APITest - WARNING - 变量未找到: parentDepartId, 可用变量: []
+2026-01-31 10:40:31,657 - APITest - INFO - 替换前后对比 - 原始: {'parentDepartId': '${parentDepartId}', 'departName': 'tGmOytsfvf12'}, 替换后: {'parentDepartId': '${parentDepartId}', 'departName': 'tGmOytsfvf12'}
+2026-01-31 10:40:31,657 - APITest - INFO - 发送POST请求: https://sztest.haoshitong.com:28443/api/v1/department/add
+2026-01-31 10:40:31,657 - APITest - INFO - 请求头: {
+  "Authorization": "eyJhbGciOiAiU0hBMjU2In0=.eyJrZXkiOiAiYmY0YjgyMTMiLCAidGltZXN0YW1wIjogMTc2OTgyNzIzMTY1OH0=.2ee16fdedd4a361f28f0d77f414853e55cfc3dedbe2591f7fe1a808a56648b75",
+  "Accept-Language": "zh-CN,zh;q=0.9",
+  "Content-Language": "zh-CN",
+  "Content-Type": "application/json"
+}
+2026-01-31 10:40:31,657 - APITest - INFO - 实际请求体: {
+  "parentDepartId": "${parentDepartId}",
+  "departName": "tGmOytsfvf12"
+}
