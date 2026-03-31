@@ -7,7 +7,7 @@
 import logging
 import os
 import time
-from logging.handlers import RotatingFileHandler
+from logging.handlers import TimedRotatingFileHandler
 
 
 # 创建logs目录
@@ -22,12 +22,13 @@ formatter = logging.Formatter(log_format)
 logs = logging.getLogger('APITest')
 logs.setLevel(logging.INFO)
 
-# 文件处理器 - 按日期分割
+# 文件处理器 - 按日期分割（避免Windows文件占���问题）
 log_file = f'logs/api_test_{time.strftime("%Y%m%d")}.log'
-file_handler = RotatingFileHandler(
+file_handler = TimedRotatingFileHandler(
     log_file,
-    maxBytes=1024*1024*10,  # 10MB
-    backupCount=10,
+    when='midnight',
+    interval=1,
+    backupCount=30,
     encoding='utf-8'
 )
 file_handler.setFormatter(formatter)

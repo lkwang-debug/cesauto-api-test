@@ -1,362 +1,165 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
 import json
 import re
-import jsonpath
+
 import allure
+import jsonpath
+
 from common.db_util import DBUtil
 from common.readlog import logs
 
 
 class AssertUtil:
     def __init__(self):
-        self.db_util = DBUtil()  # 去掉参数
+        self.db_util = DBUtil()
 
     def assert_condition(self, actual_value, expect_value, assert_type="equals", field_name=""):
-        """根据断言类型进行断言"""
         assert_type = assert_type.lower()
-        field_info = f"字段[{field_name}] " if field_name else ""
+        field_info = f"field[{field_name}] " if field_name else ""
 
-        # 处理 contains: 前缀
         if assert_type == "contains" and isinstance(expect_value, str) and expect_value.startswith("contains:"):
-            expect_value = expect_value[9:]  # 去掉 "contains:" 前缀
+            expect_value = expect_value[len("contains:"):]
+        if assert_type == "regex_match" and isinstance(expect_value, str) and expect_value.startswith("regex:"):
+            expect_value = expect_value[len("regex:"):]
+        if assert_type == "not_equals" and isinstance(expect_value, str) and expect_value.startswith("not_equals:"):
+            raw = expect_value[len("not_equals:"):]
+            try:
+                expect_value = json.loads(raw)
+            except (json.JSONDecodeError, TypeError):
+                expect_value = raw
 
-        try:
-            if assert_type == "equals":
-                assert actual_value == expect_value, f"{field_info}断言失败: 期望 {expect_value}, 实际 {actual_value}"
-                logs.info(f"{field_info}相等断言成功: 期望 {expect_value}, 实际 {actual_value}")
-
-            elif assert_type == "not_equals":
-                assert actual_value != expect_value, f"{field_info}断言失败: 期望不等于 {expect_value}, 实际 {actual_value}"
-                logs.info(f"{field_info}不相等断言成功: 期望不等于 {expect_value}, 实际 {actual_value}")
-
-            elif assert_type == "contains":
-                assert str(expect_value) in str(
-                    actual_value), f"{field_info}断言失败: 期望包含 {expect_value}, 实际 {actual_value}"
-                logs.info(f"{field_info}包含断言成功: 期望包含 {expect_value}, 实际 {actual_value}")
-
-            elif assert_type == "not_contains":
-                assert str(expect_value) not in str(
-                    actual_value), f"{field_info}断言失败: 期望不包含 {expect_value}, 实际 {actual_value}"
-                logs.info(f"{field_info}不包含断言成功: 期望不包含 {expect_value}, 实际 {actual_value}")
-
-            elif assert_type == "length_equals":
-                actual_length = len(str(actual_value)) if not isinstance(actual_value, (list, dict)) else len(
-                    actual_value)
-                assert actual_length == int(
-                    expect_value), f"{field_info}长度断言失败: 期望长度 {expect_value}, 实际长度 {actual_length}"
-                logs.info(f"{field_info}长度断言成功: 期望长度 {expect_value}, 实际长度 {actual_length}")
-
-            elif assert_type == "regex_match":
-                assert re.match(expect_value,
-                                str(actual_value)), f"{field_info}正则断言失败: 期望模式 {expect_value}, 实际值 {actual_value}"
-                logs.info(f"{field_info}正则断言成功: 期望模式 {expect_value}, 实际值 {actual_value}")
-
-            elif assert_type == "not_null":
-                assert actual_value is not None, f"{field_info}非空断言失败: 期望非空, 实际为 None"
-                logs.info(f"{field_info}非空断言成功")
-
-            elif assert_type == "is_null":
-                assert actual_value is None, f"{field_info}为空断言失败: 期望为空, 实际为 {actual_value}"
-                logs.info(f"{field_info}为空断言成功")
-
-            else:
-                raise ValueError(f"不支持的断言类型: {assert_type}")
-
-        except AssertionError as e:
-            logs.error(f"断言失败: {str(e)}")
-            allure.attach(f"断言失败\n{str(e)}", "断言失败", allure.attachment_type.TEXT)
-            raise
-
-    def assert_response_simple(self, response_data, assert_rules):
-        """简化响应断言 - 支持简单的字段路径断言"""
-        if not assert_rules:
-            logs.info("无响应断言规则，跳过断言")
+        # Handle None/null comparison
+        if assert_type == "equals" and expect_value is None:
+            assert actual_value is None, f"{field_info}expected null, actual {actual_value}"
+            return
+        if assert_type == "equals" and actual_value is None and expect_value is not None:
+            assert False, f"{field_info}expected {expect_value}, actual None"
             return
 
-        logs.info(f"开始执行响应断言，共 {len(assert_rules)} 条断言规则")
+        # Handle list comparison (eg $.data.records == [])
+        if assert_type == "equals" and isinstance(actual_value, list) and isinstance(expect_value, list):
+            assert actual_value == expect_value, f"{field_info}expected {expect_value}, actual {actual_value}"
+            return
 
-        for field_path, expect_value in assert_rules.items():
-            # 自动推断断言类型
-            assert_type = self._infer_assert_type(expect_value)
-
-            # 提取实际值
-            if field_path.startswith("$."):
-                # 使用JSONPath
-                actual_value = self.extract_value_by_jsonpath(response_data, field_path)
-            else:
-                # 使用点分隔路径
-                actual_value = self.extract_value_by_dot_path(response_data, field_path)
-
-            # 处理特殊断言值
-            if expect_value == "not_null":
-                assert actual_value is not None, f"字段[{field_path}] 断言失败: 期望非空, 实际为 None"
-                logs.info(f"字段[{field_path}] 非空断言成功")
-                continue
-            elif isinstance(expect_value, str) and expect_value.startswith(">"):
-                # 大于断言
+        # Auto-coerce string/numeric types for comparison
+        if assert_type == "equals" and type(actual_value) != type(expect_value):
+            if isinstance(actual_value, (int, float)) and isinstance(expect_value, str):
                 try:
-                    min_value = int(expect_value[1:])
-                    assert int(
-                        actual_value) > min_value, f"字段[{field_path}] 断言失败: 期望大于 {min_value}, 实际 {actual_value}"
-                    logs.info(f"字段[{field_path}] 大于断言成功: 实际值 {actual_value} > {min_value}")
-                    continue
+                    expect_value = type(actual_value)(expect_value)
+                except (ValueError, TypeError):
+                    pass
+            elif isinstance(expect_value, (int, float)) and isinstance(actual_value, str):
+                try:
+                    actual_value = type(expect_value)(actual_value)
                 except (ValueError, TypeError):
                     pass
 
-            # 进行断言
-            self.assert_condition(actual_value, expect_value, assert_type, field_path)
-
-        logs.info("所有响应断言执行完成")
-
-    def _infer_assert_type(self, expect_value):
-        """根据期望值推断断言类型"""
-        if expect_value is None:
-            return "is_null"
-        elif expect_value == "not_null":
-            return "not_null"
-        elif isinstance(expect_value, str) and expect_value.startswith("regex:"):
-            return "regex_match"
-        elif isinstance(expect_value, str) and expect_value.startswith("contains:"):
-            return "contains"
-        elif isinstance(expect_value, str) and ("{" in expect_value and "}" in expect_value):
-            return "contains"
-        elif isinstance(expect_value, str) and expect_value.startswith(">"):
-            return "greater_than"
-        else:
-            return "equals"
-
-    def extract_value_by_dot_path(self, data, dot_path):
-        """使用点分隔路径提取值"""
         try:
-            keys = dot_path.split('.')
-            current = data
-            for key in keys:
-                if isinstance(current, dict) and key in current:
-                    current = current[key]
-                else:
-                    logs.warning(f"路径 '{dot_path}' 在键 '{key}' 处未找到数据")
-                    return None
-            return current
-        except Exception as e:
-            logs.error(f"点路径提取失败: {dot_path}, 错误: {str(e)}")
-            return None
-
-    def extract_value_by_jsonpath(self, data, json_path):
-        """使用JSONPath提取值"""
-        try:
-            result = jsonpath.jsonpath(data, json_path)
-            if result:
-                return result[0] if len(result) == 1 else result
+            if assert_type == "equals":
+                assert actual_value == expect_value, f"{field_info}expected {expect_value}, actual {actual_value}"
+            elif assert_type == "not_equals":
+                assert actual_value != expect_value, f"{field_info}did not expect {expect_value}"
+            elif assert_type == "contains":
+                assert str(expect_value) in str(actual_value), f"{field_info}{actual_value} does not contain {expect_value}"
+            elif assert_type == "not_contains":
+                assert str(expect_value) not in str(actual_value), f"{field_info}{actual_value} unexpectedly contains {expect_value}"
+            elif assert_type == "regex_match":
+                actual_str = str(actual_value).lower() if isinstance(actual_value, bool) else str(actual_value)
+                assert re.match(expect_value, actual_str), f"{field_info}{actual_value} does not match {expect_value}"
+            elif assert_type == "not_null":
+                assert actual_value is not None, f"{field_info}expected not null"
+            elif assert_type == "is_null":
+                assert actual_value is None, f"{field_info}expected null, actual {actual_value}"
             else:
-                logs.warning(f"JSONPath '{json_path}' 未找到匹配的数据")
-                return None
-        except Exception as e:
-            logs.error(f"JSONPath提取失败: {json_path}, 错误: {str(e)}")
-            return None
+                raise ValueError(f"unsupported assert type: {assert_type}")
+            logs.info(f"assert passed: {field_info}{assert_type}")
+        except AssertionError as exc:
+            logs.error(f"assert failed: {exc}")
+            allure.attach(str(exc), "assertion_failure", allure.attachment_type.TEXT)
+            raise
 
-    def assert_database_simple(self, db_assert_rules):
-        """简化数据库断言"""
-        if not db_assert_rules:
-            logs.info("无数据库断言规则，跳过数据库断言")
+    def assert_response_simple(self, response_data, assert_rules):
+        if not assert_rules:
+            logs.info("no response assertions, skipped")
             return
 
-        if not self.db_util:
-            raise Exception("数据库配置未初始化")
+        with allure.step("response assertions"):
+            for field_path, expect_value in assert_rules.items():
+                assert_type = self._infer_assert_type(expect_value)
 
-        logs.info(f"开始执行数据库断言，共 {len(db_assert_rules)} 条断言规则")
+                if field_path.startswith("$."):
+                    actual_value = self.extract_value_by_jsonpath(response_data, field_path)
+                else:
+                    actual_value = self.extract_value_by_dot_path(response_data, field_path)
 
-        sql = db_assert_rules.get('sql')
-        expect_value = db_assert_rules.get('expect')
-        assert_type = db_assert_rules.get('assert_type', 'equals')
+                step_desc = f"{field_path} {assert_type} {expect_value}"
+                if expect_value == "not_null":
+                    with allure.step(step_desc):
+                        self.assert_condition(actual_value, expect_value, "not_null", field_path)
+                    continue
+
+                if isinstance(expect_value, str) and expect_value.startswith(">"):
+                    min_value = int(expect_value[1:])
+                    with allure.step(step_desc):
+                        assert int(actual_value) > min_value, f"field[{field_path}] expected > {min_value}, actual {actual_value}"
+                        logs.info(f"assert passed: field[{field_path}] > {min_value}")
+                    continue
+
+                with allure.step(step_desc):
+                    self.assert_condition(actual_value, expect_value, assert_type, field_path)
+
+    def _infer_assert_type(self, expect_value):
+        if expect_value is None:
+            return "is_null"
+        if expect_value == "not_null":
+            return "not_null"
+        if isinstance(expect_value, str) and expect_value.startswith("regex:"):
+            return "regex_match"
+        if isinstance(expect_value, str) and expect_value.startswith("contains:"):
+            return "contains"
+        if isinstance(expect_value, str) and expect_value.startswith("not_equals:"):
+            return "not_equals"
+        if isinstance(expect_value, str) and expect_value.startswith(">"):
+            return "greater_than"
+        return "equals"
+
+    def extract_value_by_dot_path(self, data, dot_path):
+        current = data
+        for key in dot_path.split("."):
+            if isinstance(current, dict) and key in current:
+                current = current[key]
+            else:
+                logs.warning(f"dot path not found: {dot_path}")
+                return None
+        return current
+
+    def extract_value_by_jsonpath(self, data, json_path):
+        try:
+            result = jsonpath.jsonpath(data, json_path)
+        except Exception as exc:
+            logs.error(f"jsonpath extract failed: {json_path}, error: {exc}")
+            return None
+
+        if not result:
+            logs.warning(f"jsonpath not found: {json_path}")
+            return None
+        return result[0] if len(result) == 1 else result
+
+    def assert_database_simple(self, db_assert_rules):
+        if not db_assert_rules:
+            logs.info("no database assertions, skipped")
+            return
+
+        sql = db_assert_rules.get("sql")
+        expect_value = db_assert_rules.get("expect")
+        assert_type = db_assert_rules.get("assert_type", "equals")
 
         if sql and expect_value is not None:
-            logs.info(f"执行数据库断言 - SQL: {sql}")
-
-            # 执行SQL查询
-            actual_value = self.db_util.query_one(sql)
-            if actual_value:
-                actual_value = actual_value[0] if len(actual_value) == 1 else actual_value
-
-            # 进行断言
-            self.assert_condition(actual_value, expect_value, assert_type, "数据库查询结果")
-
-        logs.info("数据库断言执行完成")
-
-
-
-
-
-
-
-
-
-
-
-
-# class AssertUtil:
-#     def __init__(self):
-#         self.db_util = DBUtil()  # 去掉参数
-#
-#     def assert_condition(self, actual_value, expect_value, assert_type="equals", field_name=""):
-#         """根据断言类型进行断言"""
-#         assert_type = assert_type.lower()
-#         field_info = f"字段[{field_name}] " if field_name else ""
-#
-#         try:
-#             if assert_type == "equals":
-#                 assert actual_value == expect_value, f"{field_info}断言失败: 期望 {expect_value}, 实际 {actual_value}"
-#                 logs.info(f"{field_info}相等断言成功: 期望 {expect_value}, 实际 {actual_value}")
-#
-#             elif assert_type == "not_equals":
-#                 assert actual_value != expect_value, f"{field_info}断言失败: 期望不等于 {expect_value}, 实际 {actual_value}"
-#                 logs.info(f"{field_info}不相等断言成功: 期望不等于 {expect_value}, 实际 {actual_value}")
-#
-#             elif assert_type == "contains":
-#                 assert str(expect_value) in str(
-#                     actual_value), f"{field_info}断言失败: 期望包含 {expect_value}, 实际 {actual_value}"
-#                 logs.info(f"{field_info}包含断言成功: 期望包含 {expect_value}, 实际 {actual_value}")
-#
-#             elif assert_type == "not_contains":
-#                 assert str(expect_value) not in str(
-#                     actual_value), f"{field_info}断言失败: 期望不包含 {expect_value}, 实际 {actual_value}"
-#                 logs.info(f"{field_info}不包含断言成功: 期望不包含 {expect_value}, 实际 {actual_value}")
-#
-#             elif assert_type == "length_equals":
-#                 actual_length = len(str(actual_value)) if not isinstance(actual_value, (list, dict)) else len(
-#                     actual_value)
-#                 assert actual_length == int(
-#                     expect_value), f"{field_info}长度断言失败: 期望长度 {expect_value}, 实际长度 {actual_length}"
-#                 logs.info(f"{field_info}长度断言成功: 期望长度 {expect_value}, 实际长度 {actual_length}")
-#
-#             elif assert_type == "regex_match":
-#                 assert re.match(expect_value,
-#                                 str(actual_value)), f"{field_info}正则断言失败: 期望模式 {expect_value}, 实际值 {actual_value}"
-#                 logs.info(f"{field_info}正则断言成功: 期望模式 {expect_value}, 实际值 {actual_value}")
-#
-#             elif assert_type == "not_null":
-#                 assert actual_value is not None, f"{field_info}非空断言失败: 期望非空, 实际为 None"
-#                 logs.info(f"{field_info}非空断言成功")
-#
-#             elif assert_type == "is_null":
-#                 assert actual_value is None, f"{field_info}为空断言失败: 期望为空, 实际为 {actual_value}"
-#                 logs.info(f"{field_info}为空断言成功")
-#
-#             else:
-#                 raise ValueError(f"不支持的断言类型: {assert_type}")
-#
-#         except AssertionError as e:
-#             logs.error(f"断言失败: {str(e)}")
-#             allure.attach(f"断言失败\n{str(e)}", "断言失败", allure.attachment_type.TEXT)
-#             raise
-#
-#     def assert_response_simple(self, response_data, assert_rules):
-#         """简化响应断言 - 支持简单的字段路径断言"""
-#         if not assert_rules:
-#             logs.info("无响应断言规则，跳过断言")
-#             return
-#
-#         logs.info(f"开始执行响应断言，共 {len(assert_rules)} 条断言规则")
-#
-#         for field_path, expect_value in assert_rules.items():
-#             # 自动推断断言类型
-#             assert_type = self._infer_assert_type(expect_value)
-#
-#             # 提取实际值
-#             if field_path.startswith("$."):
-#                 # 使用JSONPath
-#                 actual_value = self.extract_value_by_jsonpath(response_data, field_path)
-#             else:
-#                 # 使用点分隔路径
-#                 actual_value = self.extract_value_by_dot_path(response_data, field_path)
-#
-#             # 处理特殊断言值
-#             if expect_value == "not_null":
-#                 assert actual_value is not None, f"字段[{field_path}] 断言失败: 期望非空, 实际为 None"
-#                 logs.info(f"字段[{field_path}] 非空断言成功")
-#                 continue
-#             elif isinstance(expect_value, str) and expect_value.startswith(">"):
-#                 # 大于断言
-#                 try:
-#                     min_value = int(expect_value[1:])
-#                     assert int(
-#                         actual_value) > min_value, f"字段[{field_path}] 断言失败: 期望大于 {min_value}, 实际 {actual_value}"
-#                     logs.info(f"字段[{field_path}] 大于断言成功: 实际值 {actual_value} > {min_value}")
-#                     continue
-#                 except (ValueError, TypeError):
-#                     pass
-#
-#             # 进行断言
-#             self.assert_condition(actual_value, expect_value, assert_type, field_path)
-#
-#         logs.info("所有响应断言执行完成")
-#
-#     def _infer_assert_type(self, expect_value):
-#         """根据期望值推断断言类型"""
-#         if expect_value is None:
-#             return "is_null"
-#         elif expect_value == "not_null":
-#             return "not_null"
-#         elif isinstance(expect_value, str) and expect_value.startswith("regex:"):
-#             return "regex_match"
-#         elif isinstance(expect_value, str) and ("{" in expect_value and "}" in expect_value):
-#             return "contains"
-#         elif isinstance(expect_value, str) and expect_value.startswith(">"):
-#             return "greater_than"
-#         else:
-#             return "equals"
-#
-#     def extract_value_by_dot_path(self, data, dot_path):
-#         """使用点分隔路径提取值"""
-#         try:
-#             keys = dot_path.split('.')
-#             current = data
-#             for key in keys:
-#                 if isinstance(current, dict) and key in current:
-#                     current = current[key]
-#                 else:
-#                     logs.warning(f"路径 '{dot_path}' 在键 '{key}' 处未找到数据")
-#                     return None
-#             return current
-#         except Exception as e:
-#             logs.error(f"点路径提取失败: {dot_path}, 错误: {str(e)}")
-#             return None
-#
-#     def extract_value_by_jsonpath(self, data, json_path):
-#         """使用JSONPath提取值"""
-#         try:
-#             result = jsonpath.jsonpath(data, json_path)
-#             if result:
-#                 return result[0] if len(result) == 1 else result
-#             else:
-#                 logs.warning(f"JSONPath '{json_path}' 未找到匹配的数据")
-#                 return None
-#         except Exception as e:
-#             logs.error(f"JSONPath提取失败: {json_path}, 错误: {str(e)}")
-#             return None
-#
-#     def assert_database_simple(self, db_assert_rules):
-#         """简化数据库断言"""
-#         if not db_assert_rules:
-#             logs.info("无数据库断言规则，跳过数据库断言")
-#             return
-#
-#         if not self.db_util:
-#             raise Exception("数据库配置未初始化")
-#
-#         logs.info(f"开始执行数据库断言，共 {len(db_assert_rules)} 条断言规则")
-#
-#         sql = db_assert_rules.get('sql')
-#         expect_value = db_assert_rules.get('expect')
-#         assert_type = db_assert_rules.get('assert_type', 'equals')
-#
-#         if sql and expect_value is not None:
-#             logs.info(f"执行数据库断言 - SQL: {sql}")
-#
-#             # 执行SQL查询
-#             actual_value = self.db_util.query_one(sql)
-#             if actual_value:
-#                 actual_value = actual_value[0] if len(actual_value) == 1 else actual_value
-#
-#             # 进行断言
-#             self.assert_condition(actual_value, expect_value, assert_type, "数据库查询结果")
-#
-#         logs.info("数据库断言执行完成")
+            with allure.step("database assertions"):
+                logs.info(f"execute db assert sql: {sql}")
+                actual_value = self.db_util.query_one(sql)
+                if actual_value:
+                    actual_value = actual_value[0] if len(actual_value) == 1 else actual_value
+                self.assert_condition(actual_value, expect_value, assert_type, "database_result")

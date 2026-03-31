@@ -1,0 +1,20 @@
+# Reports and results
+reports/
+allure-results/
+*.json
+!data/*.json
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/

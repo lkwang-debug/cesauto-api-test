@@ -1,122 +1,95 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-# @Time    : 2025/11/13 上午10:50
-# @Author  : hzk
-# @File    : random_util.py
-# @Software: PyCharm
 
 import random
+import re
 import string
 import time
-from common.readlog import logs
 
 
 class RandomUtil:
-    def __init__(self):
-        self.generated_values = {}
+    SPECIAL_CHARS = "!@#$%^&*"
 
     def random_name(self, name_type="default", length=10):
-        """生成随机名称"""
         generators = {
             "chinese": lambda: self._generate_chinese(length),
-            "letters": lambda: ''.join(random.choices(string.ascii_letters, k=length)),
-            "digits": lambda: ''.join(random.choices(string.digits, k=length)),
-            "mixed": lambda: ''.join(random.choices(string.ascii_letters + string.digits + '_', k=length)),
-            "full": lambda: ''.join(random.choices(string.ascii_letters + string.digits + '!@#$%^&*', k=length)),
-            "default": lambda: ''.join(random.choices(string.ascii_letters + string.digits, k=length))
+            "letters": lambda: "".join(random.choices(string.ascii_letters, k=length)),
+            "digits": lambda: "".join(random.choices(string.digits, k=length)),
+            "mixed": lambda: "".join(random.choices(string.ascii_letters + string.digits + "_", k=length)),
+            "full": lambda: "".join(
+                random.choices(string.ascii_letters + string.digits + self.SPECIAL_CHARS, k=length)
+            ),
+            "num_special": lambda: "".join(random.choices(string.digits + self.SPECIAL_CHARS, k=length)),
+            "default": lambda: "".join(random.choices(string.ascii_letters + string.digits, k=length)),
         }
-
         return generators.get(name_type, generators["default"])()
 
+    def _generate_chinese_fullwidth_num_special(self, length):
+        chinese_chars = [bytes.fromhex(f"{h:x}{b:x}").decode("gb2312", errors="ignore")
+                         for h in range(0xB0, 0xF7) for b in range(0xA1, 0xFE)]
+        fullwidth_nums = [chr(c) for c in range(0xFF10, 0xFF1A)]
+        special_chars = list("！＠＃＄％＾＆＊（）——＋…《》？、，。；：""''【】")
+        pool = chinese_chars + fullwidth_nums + special_chars
+        return "".join(random.choices(pool, k=length))
+
     def _generate_chinese(self, length):
-        """生成随机中文字符串"""
-        result = ""
+        result = []
         for _ in range(length):
-            head = random.randint(0xb0, 0xf7)
-            body = random.randint(0xa1, 0xfe)
-            val = f'{head:x}{body:x}'
-            result += bytes.fromhex(val).decode('gb2312', errors='ignore')
-        return result
+            head = random.randint(0xB0, 0xF7)
+            body = random.randint(0xA1, 0xFE)
+            result.append(bytes.fromhex(f"{head:x}{body:x}").decode("gb2312", errors="ignore"))
+        return "".join(result)
 
     def email(self):
-        """生成邮箱"""
         username = self.random_name("mixed", random.randint(5, 10))
         domain = random.choice(["example.com", "test.com", "sample.cn"])
         return f"{username}@{domain}"
 
     def mobile(self):
-        """生成手机号"""
         prefix = random.choice(["138", "139", "150", "151", "186", "187"])
-        return prefix + ''.join(random.choices(string.digits, k=8))
+        return prefix + "".join(random.choices(string.digits, k=8))
 
     def password(self, length=10):
-        """生成密码"""
-        length = max(8, min(32, length))
-        return self.random_name("full", length)
+        return self.random_name("full", max(8, min(32, length)))
 
     def number(self, min_val=1, max_val=100):
-        """生成数字"""
         return str(random.randint(min_val, max_val))
 
     def timestamp(self):
-        """生成时间戳"""
-        return str(int(time.time()))
+        # Keep a 10-digit timestamp-like value so existing username-length assumptions stay valid.
+        return str(int(time.time() * 1000))[-10:]
 
-    # 预定义类型（用于Excel中的${random type}）
     def get_predefined_type(self, type_name):
-        """获取预定义类型的随机数据"""
         predefined_types = {
-            # 名称类型  === 现有的类型 ===
-            "name_chinese_10": lambda: self.random_name("chinese", 10),  # 10位中文名称
-            "name_chinese_32": lambda: self.random_name("chinese", 32),  # 32位中文名称
-            "name_letters_10": lambda: self.random_name("letters", 10),  # 10位字母名称
+            "name_chinese_10": lambda: self.random_name("chinese", 10),
+            "name_chinese_32": lambda: self.random_name("chinese", 32),
+            "name_letters_10": lambda: self.random_name("letters", 10),
             "name_letters_32": lambda: self.random_name("letters", 32),
-            "name_digits_10": lambda: self.random_name("digits", 10),    # 10位数字名称
-            "name_mixed_10": lambda: self.random_name("mixed", 10),      # 10位混合名称含中文、英文大写和小写、数字和下划线
-            "name_full_10": lambda: self.random_name("full", 10),        # 10位全字符名称
-            "name_mixed_128": lambda: self.random_name("mixed", 128),    #128位字母+数字+下划线
-            "name_mixed_129": lambda: self.random_name("mixed", 129),    #129位字母+数字+下划线
-
-            # 其他类型
+            "name_digits_10": lambda: self.random_name("digits", 10),
+            "name_mixed_10": lambda: self.random_name("mixed", 10),
+            "name_full_10": lambda: self.random_name("full", 10),
+            "name_mixed_128": lambda: self.random_name("mixed", 128),
+            "name_mixed_129": lambda: self.random_name("mixed", 129),
+            "english_string": lambda: self.random_name("letters", 32),
+            "num_special_string": lambda: self.random_name("num_special", 32),
+            "chinese_string": lambda: self.random_name("chinese", 10),
+            "digits": lambda: self.random_name("digits", 10),
+            "string": lambda: self.random_name("mixed", 10),
+            "chinese_fullwidth_num_special_string": lambda: self._generate_chinese_fullwidth_num_special(10),
             "email": self.email,
             "mobile": self.mobile,
             "password": self.password,
             "number": self.number,
             "timestamp": self.timestamp,
-
-            # 兼容旧版本
             "username": lambda: self.random_name("mixed", random.randint(6, 12)),
-            "departname": lambda: self.random_name("chinese", random.randint(3, 8))
+            "departname": lambda: self.random_name("chinese", random.randint(3, 8)),
         }
-
         generator = predefined_types.get(type_name)
+        if generator:
+            return generator()
+        base = re.sub(r"\d+$", "", type_name)
+        generator = predefined_types.get(base)
         return generator() if generator else self.random_name()
 
 
-# 创建全局实例
 random_util = RandomUtil()
-
-
-# 便捷函数
-def random_name(name_type="default", length=10):
-    return random_util.random_name(name_type, length)
-
-
-def random_email():
-    return random_util.email()
-
-
-def random_mobile():
-    return random_util.mobile()
-
-
-def random_password(length=10):
-    return random_util.password(length)
-
-
-def random_mixed_128():
-    return random_util.random_name("mixed", 128)
-
-
-def random_mixed_129():
-    return random_util.random_name("mixed", 129)

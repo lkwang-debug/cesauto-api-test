@@ -1,105 +1,92 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-# @Time    : 2025/11/13 上午10:09
-# @Author  : hzk
-# @File    : excel_reader.py.py
-# @Software: PyCharm
+
+import json
 
 import openpyxl
-import json
-import re
+
+
+CASE_ID = "\u7528\u4f8bID"
+CASE_TITLE = "\u7528\u4f8b\u6807\u9898"
+REQ_HEADERS = "\u8bf7\u6c42\u5934"
+REQ_DATA = "\u8bf7\u6c42\u6570\u636e"
+EXTRACT_RULES = "\u63d0\u53d6\u89c4\u5219"
+RESP_ASSERT = "\u54cd\u5e94\u65ad\u8a00"
+DB_ASSERT = "\u6570\u636e\u5e93\u65ad\u8a00"
+RUN_FLAG = "\u662f\u5426\u8fd0\u884c"
+RUN_ENABLED = "\u662f"
+
+
+class ExcelDataError(ValueError):
+    pass
 
 
 class ExcelReader:
+    JSON_FIELDS = [REQ_HEADERS, REQ_DATA, EXTRACT_RULES, RESP_ASSERT, DB_ASSERT]
+    RUN_FLAG_VALUES = [RUN_ENABLED, "Y", "YES", "TRUE", "1"]
+
     def __init__(self, file_path):
         self.file_path = file_path
         self.workbook = openpyxl.load_workbook(file_path)
 
+    @staticmethod
+    def _parse_json_field(sheet_name, row_no, case_id, field_name, field_value):
+        if field_value is None:
+            return {}
+
+        if isinstance(field_value, str):
+            cleaned_value = field_value.strip()
+            if cleaned_value == "":
+                return {}
+            try:
+                return json.loads(cleaned_value)
+            except json.JSONDecodeError as exc:
+                raise ExcelDataError(
+                    f"Sheet[{sheet_name}] row[{row_no}] case[{case_id}] "
+                    f"field[{field_name}] invalid JSON: {exc.msg}. value={field_value}"
+                ) from exc
+
+        return field_value
+
     def get_sheet_data(self, sheet_name):
-        """获取sheet页数据"""
         sheet = self.workbook[sheet_name]
+        headers = [cell.value for cell in sheet[1]]
         data = []
 
-        # 获取标题行（第一行）
-        headers = [cell.value for cell in sheet[1]]
+        for row_no, row in enumerate(sheet.iter_rows(min_row=2, values_only=True), start=2):
+            if not row or not row[0] or not str(row[0]).strip():
+                continue
 
-        # 读取数据行
-        for row in sheet.iter_rows(min_row=2, values_only=True):  #逐行读取工作表，只读取单元格的值，不包含格式等信息
-            if row[0] and str(row[0]).strip():  # 跳过空行
-                row_data = dict(zip(headers, row))
+            row_data = dict(zip(headers, row))
+            case_id = str(row_data.get(CASE_ID, f"row_{row_no}")).strip()
 
-                # 处理JSON字段
-                json_fields = ['请求数据', '提取规则', '响应断言', '数据库断言']
-                for field in json_fields:
-                    if field in row_data:
-                        try:
-                            field_value = row_data[field]
+            for field in self.JSON_FIELDS:
+                if field in row_data:
+                    row_data[field] = self._parse_json_field(
+                        sheet_name=sheet_name,
+                        row_no=row_no,
+                        case_id=case_id,
+                        field_name=field,
+                        field_value=row_data[field],
+                    )
 
-                            # 处理空值情况
-                            if field_value is None or field_value == '':
-                                if field == '请求数据':
-                                    row_data[field] = {}  # 整个请求体为空
-                                else:
-                                    row_data[field] = {}
-                            elif isinstance(field_value, str):
-                                cleaned_value = field_value.strip()
-
-                                # 区分整个JSON为空和字段值为null
-                                if cleaned_value == '':
-                                    if field == '请求数据':
-                                        row_data[field] = {}
-                                    else:
-                                        row_data[field] = {}
-                                else:
-                                    # 解析JSON，保留内部的null值
-                                    parsed_value = json.loads(cleaned_value)
-                                    row_data[field] = parsed_value
-
-                        except json.JSONDecodeError as e:
-                            print(
-                                f"JSON解析错误 - Sheet: {sheet_name}, 字段: {field}, 值: {row_data[field]}, 错误: {e}")
-                            # 解析失败时，如果是请求数据且包含null字段，尝试手动处理
-                            if field == '请求数据' and 'null' in str(field_value):
-                                # 提取包含null的简单结构
-                                try:
-                                    # 处理类似: { "field1": "value", "field2": null } 的情况
-                                    if 'departName' in str(field_value) and 'null' in str(field_value):
-                                        row_data[field] = {"parentDepartId": "${parentDepartId}", "departName": None}
-                                    else:
-                                        row_data[field] = {}
-                                except:
-                                    row_data[field] = {}
-                            else:
-                                row_data[field] = {}
-                        except Exception as e:
-                            print(f"处理字段错误 - Sheet: {sheet_name}, 字段: {field}, 错误: {e}")
-                            row_data[field] = {}
-
-                data.append(row_data)
+            data.append(row_data)
 
         return data
 
-    def get_test_cases(self, sheet_name=None, run_flag='是'):
-        """获取测试用例，支持按运行标志过滤"""
+    def get_test_cases(self, sheet_name=None, run_flag=RUN_ENABLED):
+        sheets = [sheet_name] if sheet_name else self.workbook.sheetnames
         all_cases = {}
 
-        if sheet_name:
-            sheets = [sheet_name]
-        else:
-            sheets = self.workbook.sheetnames
-
         for sheet in sheets:
-            sheet_data = self.get_sheet_data(sheet)
-            # 过滤运行标志
-            filtered_cases = []
-            for case in sheet_data:
-                run_flag_value = case.get('是否运行', '是')
-                if run_flag_value and str(run_flag_value).strip().upper() in ['是', 'Y', 'YES', 'TRUE', '1']:
-                    filtered_cases.append(case)
-            all_cases[sheet] = filtered_cases
+            filtered = []
+            for case in self.get_sheet_data(sheet):
+                run_flag_value = case.get(RUN_FLAG, run_flag)
+                if run_flag_value and str(run_flag_value).strip().upper() in self.RUN_FLAG_VALUES:
+                    filtered.append(case)
+            all_cases[sheet] = filtered
 
         return all_cases
 
     def close(self):
-        """关闭工作簿"""
         self.workbook.close()
