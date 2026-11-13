@@ -1,0 +1,114 @@
+{
+  "version": "2.0",
+  "_comment": "运行后数据清理的声明式规则表。create 列表用于埋点筛选，delete 描述删除契约（均已由 tools/probe_cleanup_api.py 在真实环境实测确认，见 reports/cleanup-probe.md），snapshot 用于运行前快照。",
+  "_probe": "reports/cleanup-probe.md",
+  "delete_order": ["user", "room", "third_department", "department"],
+  "max_rounds": 5,
+  "resources": {
+    "user": {
+      "_comment": "实测：只传 {\"userName\": name} 即可删除，user/add 和 user/addBatch 都适用，因此统一用 by_key。注意 user/addBatch 的请求体里 userName 只是【前缀】（如 hzk + number=50 -> hzk00..hzk49），真实名字只能从响应里取，所以 key 必须优先取响应。",
+      "create": ["/api/v1/user/add", "/api/v1/user/addBatch", "/api/v1/user/batch"],
+      "key_field": "userName",
+      "key_paths": [
+        "$.data.userName",
+        "$.data[*].userName",
+        "$.data.records[*].userName",
+        "$.data.users[*].userName"
+      ],
+      "id_paths": [
+        "$.data.userId",
+        "$.data.records[*].userId",
+        "$.data[*].userId",
+        "$.data.users[*].userId"
+      ],
+      "already_gone_codes": ["1012"],
+      "protected_codes": ["1026"],
+      "_protected_comment": "1026 = 不能对系统用户admin、recordclient进行操作。实测有用例的 user/add 请求会命中环境里预置的 HZK_admin，该用户删除被平台拒绝，且它是运行前就存在的（快照对账 241 -> 241 无变化）。归入受保护档，报告里留痕但不计入残留，否则每次运行都会报一次假残留、退出码恒为 1。",
+      "delete": {"method": "POST", "path": "/api/v1/user/del", "body": {"userName": "{key}"}}
+    },
+    "room": {
+      "create": [
+        "/api/v1/room/addRoomInfo",
+        "/api/v1/room/batchAddRoomInfo",
+        "/api/v1/room/createInstant"
+      ],
+      "key_field": "roomId",
+      "key_paths": ["$.data.roomName", "$.data[*].roomName", "$.data.records[*].roomName"],
+      "id_paths": [
+        "$.data.roomId",
+        "$.data.records[*].roomId",
+        "$.data.roomIds[*]",
+        "$.data[*].roomId",
+        "$.data[0].roomId"
+      ],
+      "already_gone_codes": ["1021"],
+      "delete": {"method": "POST", "path": "/api/v1/room/delRoomInfo", "body": {"roomId": "{id}"}}
+    },
+    "third_department": {
+      "_comment": "实测：DELETE /api/v1/departments/third?code=X，code 走【query】。带不存在的 code 返回 3008 department code does not exist（说明 code 已送达 handler），完全不带参数返回 9006 Missing parameter，用 $request 信封或 body 传则一律 9006（即没送到）。",
+      "create": ["/api/v1/departments/third"],
+      "key_field": "code",
+      "key_paths": ["$.data.code", "$.data.records[*].code"],
+      "id_paths": ["$.data.departId", "$.data.records[*].departId"],
+      "already_gone_codes": ["3008"],
+      "delete": {
+        "method": "DELETE",
+        "path": "/api/v1/departments/third",
+        "query": {"code": "{create_body.code}"}
+      }
+    },
+    "department": {
+      "_comment": "实测：POST /api/v1/department/delete 传 {\"departId\": id} 即可。删除父部门会【级联删除子部门】并返回 code=0；子部门事后单独再删会得到 1013 组织不存在，属于已删除成功。",
+      "create": ["/api/v1/department/add"],
+      "key_field": "departId",
+      "key_paths": ["$.data.departName", "$.data.records[*].departName"],
+      "id_paths": ["$.data.departId", "$.data.records[*].departId", "$.data[0].departId"],
+      "already_gone_codes": ["1013"],
+      "delete": {"method": "POST", "path": "/api/v1/department/delete", "body": {"departId": "{id}"}}
+    }
+  },
+  "hierarchical": {
+    "_comment": "删除时深度倒序（叶子先删）。department/delete 其实会自动级联，倒序只是不依赖该行为。",
+    "department": {"id_field": "departId", "parent_field": "parentDepartId"},
+    "third_department": {"id_field": "departId", "parent_field": "parentDepartId", "key_field": "code"}
+  },
+  "not_cleanable": {
+    "_comment": "实测无法清理的东西，只统计上报。",
+    "watermark": {
+      "reason": "水印配置在会议室删除后【仍然持久化】（用已删除房间 ID 重读，取回的是写入值而非默认值 #ffffff）。而 DELETE /api/v1/room/watermark/{roomId} 返回 HTTP 405 不支持；POST /api/v1/room/watermark/delete 路由存在但对所有已知参数形状一律返回 9010 Wrong parameter type，契约未探明。",
+      "observed": "GET /api/v1/room/watermark/{已删除的roomId} 仍返回写入的 style（#169fD5/RIGHT_BOTTOM）；对从未存在的 roomId 则返回默认 #ffffff"
+    }
+  },
+  "snapshot": {
+    "_comment": "运行前全量快照，用于清理后做残留对账（diff 应为空）。分页按 pages/total 循环，不依赖 pageSize 上限。",
+    "department": {
+      "method": "POST",
+      "path": "/api/v1/department/list",
+      "body": {},
+      "records_path": "$.data.records",
+      "page_size": 100
+    },
+    "room": {
+      "method": "POST",
+      "path": "/api/v1/room/roomList",
+      "body": {},
+      "records_path": "$.data.records",
+      "page_size": 100
+    },
+    "user": {
+      "method": "POST",
+      "path": "/api/v1/user/list",
+      "body": {},
+      "records_path": "$.data.records",
+      "page_size": 100
+    }
+  },
+  "root_org": {
+    "_comment": "PUT /api/v1/departments/third/root 会改根组织名称/编码，清理阶段只做只读比对告警，不自动修改。实测本环境根组织 departId=1、code=null。",
+    "method": "POST",
+    "path": "/api/v1/department/list",
+    "body": {},
+    "name_path": "$.data.records[0].departName",
+    "code_path": "$.data.records[0].code"
+  }
+}

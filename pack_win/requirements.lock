@@ -1,0 +1,29 @@
+# 打包版运行时依赖，版本与开发机（Python 3.10.5）逐一对齐。
+#
+# 安装方式：先试 --only-binary=:all:（只用预编译 wheel，不需要编译器），
+# 失败则退回允许 sdist。已知 jsonpath==0.82 在 PyPI 上【只有 sdist、没有 wheel】，
+# 而它是纯 Python 包，sdist 构建不需要编译器，所以这一步是预期内的。
+# 构建脚本会自动处理，不需要手工干预。
+pytest==7.3.1
+pluggy==1.6.0
+iniconfig==2.0.0
+packaging==25.0
+exceptiongroup==1.0.4
+tomli==2.0.1
+attrs==22.1.0
+allure-pytest==2.13.2
+allure-python-commons==2.13.2
+requests==2.28.1
+urllib3==1.26.12
+certifi==2026.6.17
+charset-normalizer==2.1.1
+idna==3.4
+jsonpath==0.82
+openpyxl==3.1.2
+et-xmlfile==1.1.0
+PyMySQL==1.0.3
+six==1.16.0
+
+# 刻意不装：pytest-xdist / pytest-rerunfailures / pytest-html / pytest-cov。
+# 目的：把打包版行为锁定为"串行、不重试"，与开发机当前的运行方式一致。
+# conftest.py 对 numprocesses / reruns 都有 getattr(..., None) 守卫，插件缺失不会报错。

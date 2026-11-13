@@ -1,5 +1,34 @@
 
-框架介绍
+# CES API 自动化测试
+
+支持4.39.7及之前、4.39.8、4.40.0、4.40.1的版本隔离、Excel数据驱动及独立Allure报告。`4.40`等同`4.40.0`，不包含4.40.1专属协议。
+
+## 安装与配置
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-coverage.txt
+Copy-Item data/config.example.ini data/config.ini
+```
+
+安装Java及Allure CLI后，在`data/config.ini`填写实际API地址、鉴权、执行版本和样本会议号。所有环境设置统一在这个本地文件修改。真实配置不进入Git；已有配置不要覆盖。旧数据库工具可按需复制`data/database_config.example.ini`为`data/database_config.ini`。
+
+```powershell
+# 查看清单，不调用接口
+python run_tests.py --suite regression --collect-only
+# 全量非会控
+python run_tests.py --suite regression
+# 仅会控：先准备配置中的会议、六个用户及匿名用户
+python run_tests.py --suite control
+# 在线场景：两个真实客户端提前进入同一测试会议
+python run_tests.py --suite api-online
+```
+
+报告分别输出到`reports/regression-allure-report`、`reports/control-allure-report`等目录。
+
+配置、操作及适用范围见[配置说明](docs/configuration.md)、[在线场景](docs/api-online-setup.md)、[版本规则](docs/case-version-execution.md)和[4.40系列覆盖说明](docs/api-coverage-and-4401.md)。真实录制删除默认关闭，须使用独立可删除样本。聊天导出当前停用。桌面录制仍为独立可选套件，素材和客户端需自行准备，见[桌面录制说明](docs/desktop-recording.md)。
+
+## 框架介绍
 这是一个基于Python的CES系统接口自动化测试框架，主要特点包括：
 使用Excel管理测试用例，支持多sheet分类（组织管理、会议室管理等）
 动态生成测试用例，无需手动编写测试代码
@@ -52,26 +81,30 @@ run_tests.py：执行流水线控制
 text
 project/
 ├── common/                    # 公共模块
-│   ├── __init__.py
-│   ├── request_util.py       # 请求工具（支持8种HTTP方法）
+│   ├── request_util.py       # 请求工具（支持多种HTTP方法 + 变量替换/提取）
 │   ├── assert_util.py        # 断言工具（多种断言类型）
-│   ├── connection.py         # 数据库连接
-│   ├── db_util.py           # 数据库工具
-│   ├── auth.py              # 认证模块（CES认证生成）
-│   ├── excel_reader.py      # Excel读取工具
-│   └── readlog.py           # 日志工具
-├── testcases/               # 测试用例
-│   ├── __init__.py
-│   ├── conftest.py          # pytest配置
-│   └── test_all_api.py      # 统一测试入口
-├── data/                    # 测试数据
-│   ├── test_data.xlsx       # Excel测试数据
-│   ├── config.ini          # 全局配置
-│   └── database_config.ini  # 数据库配置
-├── logs/                    # 日志目录
-├── reports/                 # 测试报告
-├── run_tests.py            # 运行脚本
-└── requirements.txt        # 依赖包
+│   ├── callback_server.py    # 会控回调事件服务器（CALLBACK_WAIT/CLEAR）
+│   ├── runner_util.py        # 两个入口共享：连通性/会控预检/Allure 报告
+│   ├── db_util.py            # 数据库工具
+│   ├── auth.py               # 认证模块（CES认证生成）
+│   ├── excel_reader.py       # Excel读取工具
+│   ├── config_util.py        # 全局配置管理
+│   ├── random_util.py        # 随机数据生成
+│   └── readlog.py            # 日志工具
+├── testcases/                # 测试用例
+│   ├── conftest.py           # pytest夹具与参数化
+│   └── test_all_api.py       # 动态测试执行器
+├── tools/                    # 用例生成工具（开发期，测试运行不依赖）
+│   └── build_control_sheet_from_metersphere.py  # 生成「会控接口」sheet
+├── data/                     # 测试数据
+│   ├── test_data_v2.xlsx     # Excel测试数据（6 个 sheet）
+│   ├── config.ini            # 全局配置
+│   └── database_config.ini   # 数据库配置
+├── logs/                     # 日志目录
+├── reports/                  # 测试报告（全部 + 会控分目录）
+├── run_tests.py              # 统一入口（--suite all/control）
+├── run.py                    # 兼容入口（= --suite control）
+└── requirements.txt          # 依赖包
 
 依赖库：
 text
@@ -109,12 +142,12 @@ timeout = 30
 host = 192.168.6.140
 port = 22007
 user = dbadmin
-password = NBizKKuQ6o4s_H8t
+password = <configure-locally>
 database = fastmeeting
 
 [auth]
 key = bf4b8213
-secret = d68e19f5de264110a1466b7d00462ecf
+secret = <configure-locally>
 
 [test]
 retry_times = 3
@@ -169,24 +202,44 @@ JSONPath提取
 $.data.records[0].departId：提取响应中的departId
 
 4. 执行测试
-# 方式1：使用运行脚本（推荐）
+
+测试数据文件为 data/test_data_v2.xlsx，含 6 个 sheet：组织管理、会议室管理、录制管理、用户管理、录制水印、会控接口。
+
+统一入口（推荐）：run_tests.py 一个入口，既能全量执行、也能只跑会控
+# 全部用例（6 个 sheet 一起跑）
 python run_tests.py
-# 方式2：直接使用pytest
-pytest testcases/test_all_api.py -v
-# 方式3：生成Allure报告
-pytest testcases/test_all_api.py --alluredir=allure-results
-# 方式4：查看报告
-allure generate allure-results -o reports --clean
-allure open reports
+# 仅会控接口（带会控专属预检）
+python run_tests.py --suite control        # 简写：python run_tests.py --control
+# 常用可选项：跳过预检 / 不自动打开报告 / 指定报告端口
+python run_tests.py --control --skip-preflight --no-open-report --port 18099
 
-5. 查看结果
-控制台输出
-testcases/test_all_api.py::TestAllAPI::test_dynamic_cases[dept_001] PASSED
-testcases/test_all_api.py::TestAllAPI::test_dynamic_cases[dept_002] PASSED
-Allure报告
-打开reports/index.html查看详细测试报告
+向后兼容：python run.py 等价于 python run_tests.py --suite control（旧的 --no-open 仍可用）。
 
-包含请求/响应详情、断言结果、日志信息
+直接用 pytest（按 sheet 过滤用环境变量 CES_TEST_SHEET）：
+pytest testcases/test_all_api.py -v                          # 全部
+CES_TEST_SHEET=会控接口 pytest testcases/test_all_api.py -v    # 仅会控
+
+报告目录：
+- 全部：allure-results / reports
+- 会控：reports/control-allure-results / reports/control-allure-report
+
+5. 查看报告（浏览器访问）
+run_tests.py 跑完会自动 allure generate 并启动 allure open 本地服务，控制台打印形如：
+  Allure report opening at: http://127.0.0.1:18099/
+浏览器打开该地址即可。也可手动启动：
+  allure open reports/control-allure-report -p 18099    # 会控
+  allure open reports -p 18099                          # 全部
+
+== 会控接口测试说明（重要）==
+- 预检：--suite control 会先检查 API 连通、会议室(10000)是否开启、授权用户是否在线、H323（由 config.ini 的 h323_enabled 控制，默认 false 跳过）。任一不满足直接中止，避免级联失败。
+- 匿名用户无需配置：匿名用户每次入会 ID 都变，框架按 userType=0 自动识别在线匿名用户并提取为变量 ${control_anonymous_user_id}。config.ini 不再需要 anonymous_user_1，只要会议里有一个匿名用户在线即可。
+- 会议前置：会控套件需要会议室 10000 已开启，6 个授权用户(authorized_user_1~4 / 11 / 12) + 至少 1 个匿名用户已入会。套件结尾会执行“关闭会议”，因此每跑一轮需要重新开会再跑。
+- H323 相关用例无环境时保持“否”不执行；生成器会自动保留这些人工禁用状态。
+
+== 会控用例的生成与维护 ==
+会控接口 sheet 由 tools/build_control_sheet_from_metersphere.py 生成（它是该 sheet 的“源代码”，用 Python 批量拼装用例后写回 Excel）。测试运行不依赖它，但要批量增改会控用例时改这个脚本再重跑：
+  python tools/build_control_sheet_from_metersphere.py
+脚本会保留人工设置的“否”（禁用）状态，不会把 H323/轮询等无环境用例重新打开。
 
 维护指南：
 新增模块

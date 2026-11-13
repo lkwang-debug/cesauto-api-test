@@ -3,6 +3,8 @@
 
 import configparser
 import os
+import hashlib
+from pathlib import Path
 
 from common.readlog import logs
 
@@ -10,7 +12,7 @@ from common.readlog import logs
 class ConfigUtil:
     def __init__(self, config_file=None):
         self.config_file = config_file or self._resolve_config_file()
-        self.config = configparser.ConfigParser()
+        self.config = configparser.ConfigParser(interpolation=None)
         self._load_config()
 
     @staticmethod
@@ -52,10 +54,32 @@ class ConfigUtil:
 
     def getboolean(self, section, key, default=False):
         try:
-            return self.config.getboolean(section, key)
+            return self.config.getboolean(section, key, fallback=default)
         except Exception:
             logs.warning(f"invalid bool config: [{section}] {key}, default={default}")
             return default
+
+    def items(self, section):
+        try:
+            return dict(self.config.items(section))
+        except Exception:
+            logs.warning(f"missing config section: [{section}]")
+            return {}
+
+
+def environment_key(config):
+    """Bind generated state to the actual API address."""
+    url=str(config.get('api','base_url','')).rstrip('/')
+    return hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]
+
+
+def deployment_evidence_path(config):
+    override=config.items('api_coverage').get('server_version_evidence','').strip()
+    return Path(override) if override else Path('reports/environment-state')/environment_key(config)/'server-version.json'
+
+
+def online_state_path(config):
+    return Path('reports/environment-state')/environment_key(config)/'online-fixture.json'
 
 
 config_util = ConfigUtil()

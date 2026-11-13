@@ -1,0 +1,4 @@
+# Keep audited API document bytes stable across operating systems.
+*.html -text
+*.xlsx binary
+*.png binary

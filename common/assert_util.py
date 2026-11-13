@@ -21,6 +21,8 @@ class AssertUtil:
 
         if assert_type == "contains" and isinstance(expect_value, str) and expect_value.startswith("contains:"):
             expect_value = expect_value[len("contains:"):]
+        if assert_type == "not_contains" and isinstance(expect_value, str) and expect_value.startswith("not_contains:"):
+            expect_value = expect_value[len("not_contains:"):]
         if assert_type == "regex_match" and isinstance(expect_value, str) and expect_value.startswith("regex:"):
             expect_value = expect_value[len("regex:"):]
         if assert_type == "not_equals" and isinstance(expect_value, str) and expect_value.startswith("not_equals:"):
@@ -119,6 +121,8 @@ class AssertUtil:
             return "regex_match"
         if isinstance(expect_value, str) and expect_value.startswith("contains:"):
             return "contains"
+        if isinstance(expect_value, str) and expect_value.startswith("not_contains:"):
+            return "not_contains"
         if isinstance(expect_value, str) and expect_value.startswith("not_equals:"):
             return "not_equals"
         if isinstance(expect_value, str) and expect_value.startswith(">"):

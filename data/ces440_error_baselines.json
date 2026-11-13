@@ -1,0 +1,462 @@
+{
+  "U10_044": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187216,
+    "source_result": "018e7988-9ac1-4c22-b90e-37bd07999df9-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_035": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187014,
+    "source_result": "0bb91cd5-3aa1-4021-a54f-0ba7f99ab1cc-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_018": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185377,
+    "source_result": "179266b0-86c1-4230-8fdf-8b9db5471bec-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_023": {
+    "code": "1003",
+    "msg": "用户密码不能为空",
+    "observed_at_ms": 1789365186739,
+    "source_result": "1998ff67-0f48-4ffc-ad3e-f61f2cf5ba2c-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_034": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185747,
+    "source_result": "1ea86dcb-8018-454e-8760-c06bbb8607eb-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_034": {
+    "code": "4021",
+    "msg": "录制与纪要ID不能为空",
+    "observed_at_ms": 1789365189024,
+    "source_result": "25e7f9b7-973d-43ce-853c-0b749f472060-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_015": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185326,
+    "source_result": "264e9b96-5198-4d37-aba5-038137dde4e6-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_014": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185313,
+    "source_result": "27501a3f-2528-4635-b326-c177ca3622a7-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_040": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187148,
+    "source_result": "277c73ca-0263-4ef7-ba26-14c3f61727ff-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_043": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187197,
+    "source_result": "2baea3cf-cb12-4461-8e50-bc27a022547f-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_030": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186939,
+    "source_result": "33550d36-9db4-4ace-aa48-8ccad87d3ca2-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_032": {
+    "code": "4021",
+    "msg": "录制与纪要ID不能为空",
+    "observed_at_ms": 1789365188998,
+    "source_result": "3425f8f8-4941-4c69-8e19-3235599ec932-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_019": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186675,
+    "source_result": "3a17086e-751f-44cc-a0ea-ff0d2e081ea9-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_047": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187309,
+    "source_result": "4693d262-1609-4240-99e2-885c6fb5a2fe-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_037": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187093,
+    "source_result": "4700282d-47ad-4d57-ba54-09e7efb80b9a-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_021": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186714,
+    "source_result": "56ecd011-008f-4e81-b277-a5473c701048-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_037": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185801,
+    "source_result": "5bccbec5-deeb-481b-aeb2-46f9c2dbae45-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_046": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365186041,
+    "source_result": "60223da7-e020-4d01-9cf2-83ff50c5cd3d-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_040": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365189112,
+    "source_result": "608de510-2b63-46d6-b56e-c35197f9a349-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_033": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185719,
+    "source_result": "62309dcb-2d2f-43f0-955e-1be01943c6c5-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_032": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185695,
+    "source_result": "63cc97f1-cade-4d3b-b20c-c8012f929c12-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_018": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186661,
+    "source_result": "6de58bd2-dcc2-4d60-9287-c18922e67d03-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_026": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186781,
+    "source_result": "7015433f-48ff-4914-8a91-a81cb78d209c-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_022": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186726,
+    "source_result": "741326b1-fc54-4ca2-9e38-518420188178-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_022": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185462,
+    "source_result": "82e17158-2493-4e70-9436-9b8e5788b014-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_032": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186971,
+    "source_result": "82f966bf-5e7d-48a6-8ce4-147f77adcbd9-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_024": {
+    "code": "1003",
+    "msg": "用户密码不能为空",
+    "observed_at_ms": 1789365186754,
+    "source_result": "97fa1b31-99ff-4111-ab89-3e6426083f5d-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_036": {
+    "code": "4021",
+    "msg": "录制任务ID不能为空",
+    "observed_at_ms": 1789365189049,
+    "source_result": "9ec448d4-dc2e-483a-aad8-ed87c4765e0c-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_023": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185474,
+    "source_result": "9f936de2-b8f9-4934-a8f7-6b3b7906a91d-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_039": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365189100,
+    "source_result": "a00a26bd-b7eb-4959-bd80-d25bf6fd872e-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_027": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185619,
+    "source_result": "a78fe9b7-d8e0-4145-9387-731a6eb3d187-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_031": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186953,
+    "source_result": "a979dd4c-2610-4674-b14b-86cef38deacf-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_012": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185250,
+    "source_result": "acba5c4c-7581-4cd2-b7e2-06f46935b5a2-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_034": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187002,
+    "source_result": "ad926277-c5b1-4138-a986-1644d107a182-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_037": {
+    "code": "4021",
+    "msg": "录制任务ID不能为空",
+    "observed_at_ms": 1789365189060,
+    "source_result": "b4cb01a8-90d7-42cf-a335-f353fb8bc93e-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_035": {
+    "code": "4021",
+    "msg": "录制任务ID不能为空",
+    "observed_at_ms": 1789365189035,
+    "source_result": "b902c35e-6b18-49d8-a1b1-e529d0d36534-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_013": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186530,
+    "source_result": "b9ed622b-2ada-49cd-8e74-9b9b67bf331e-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_042": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187183,
+    "source_result": "c418c509-2339-4d58-a46f-c0027f21e0af-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_013": {
+    "code": "1027",
+    "msg": "privateData或者publicData数据格式错误",
+    "observed_at_ms": 1789365185297,
+    "source_result": "c4c12ebd-5041-4104-89a9-8d1ab7886cdf-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_041": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185876,
+    "source_result": "c6f2abd4-7ad7-487f-9829-c88135a4bf4f-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_004": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186086,
+    "source_result": "c97e13a8-9dc4-49e3-9caa-3fcdbbffcdcb-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_036": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187080,
+    "source_result": "caf3285b-a1cf-46c9-9893-541705f80c81-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_039": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187137,
+    "source_result": "cecefd74-4bf6-471d-abfc-a3b3c1ffffa4-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_038": {
+    "code": "4021",
+    "msg": "录制与纪要ID不能为空",
+    "observed_at_ms": 1789365189087,
+    "source_result": "cfcca873-0ca1-4890-8d14-8364ab6c81ab-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_008": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186328,
+    "source_result": "d371c247-1a5f-48a6-a07f-c75d2a15ecc1-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_014": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186544,
+    "source_result": "d463540a-5f01-4674-88e3-0595113d5809-result.json",
+    "environment": "192.168.6.170"
+  },
+  "R05_033": {
+    "code": "4021",
+    "msg": "录制与纪要ID不能为空",
+    "observed_at_ms": 1789365189013,
+    "source_result": "d5890e7d-20f2-4045-8d0a-bff25f2e17f3-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_042": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185959,
+    "source_result": "e33be6fb-8f52-471d-8548-81b8e4568961-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_025": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186767,
+    "source_result": "eaefc382-7294-45d3-94c5-d421d70f5782-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U09_031": {
+    "code": "1027",
+    "msg": "数据格式错误",
+    "observed_at_ms": 1789365185668,
+    "source_result": "f02319a6-ddfb-4a05-8e55-e988cf0612e8-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_041": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187166,
+    "source_result": "f27380be-5c22-4796-ad46-bf10cc53f219-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_045": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187233,
+    "source_result": "f4cae57d-7548-4234-bfa6-62700594dd7a-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_038": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365187109,
+    "source_result": "f4caf08c-deda-4eee-b368-c8e717843171-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_033": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186989,
+    "source_result": "f955d7dc-4379-44a6-af8a-14c894cf6b53-result.json",
+    "environment": "192.168.6.170"
+  },
+  "U10_020": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "observed_at_ms": 1789365186690,
+    "source_result": "fb592634-2f72-4430-8390-a2cd14eed733-result.json",
+    "environment": "192.168.6.170"
+  },
+  "dept_440_077": {
+    "code": "9006",
+    "msg": "缺少参数",
+    "data": null,
+    "observed_at_ms": 1793938182083,
+    "source_result": "39abe17e-4b6c-4b3b-9a2f-c453da0b0ce1-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_074": {
+    "code": "3003",
+    "msg": "上级组织架构ID不能为当前组织的子级",
+    "data": null,
+    "observed_at_ms": 1793938181939,
+    "source_result": "4cde3f7a-813b-4a48-b784-36feff04e20f-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_075": {
+    "code": "3009",
+    "msg": "parent department code does not exist",
+    "data": null,
+    "observed_at_ms": 1793938181987,
+    "source_result": "9d6d7cb5-4e3f-473a-8294-b923500c19e3-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_073": {
+    "code": "3003",
+    "msg": "上级组织架构ID不能为当前组织的子级",
+    "data": null,
+    "observed_at_ms": 1793938181894,
+    "source_result": "b5ef81dc-e45d-4bab-8545-5c4807f24b03-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_021": {
+    "code": "2006",
+    "msg": "部门名称在同级节点下已存在",
+    "data": null,
+    "observed_at_ms": 1793938181389,
+    "source_result": "eac17162-0abe-47e5-9bd0-3658725c75ad-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_076": {
+    "code": "9003",
+    "msg": "非法的数据格式，参数没有经过校验",
+    "data": [
+      {
+        "field": "departName",
+        "message": "长度需要在1和128之间"
+      }
+    ],
+    "observed_at_ms": 1793938182032,
+    "source_result": "ec84d587-0e89-4c8f-850c-a445bf1eea9a-result.json",
+    "source_results_dir": "reports/md5-departments-first-complete-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  },
+  "dept_440_078": {
+    "code": "3008",
+    "msg": "department code does not exist",
+    "data": null,
+    "observed_at_ms": 1793944377731,
+    "source_result": "73499abb-417f-4bc8-8e3b-2aa8ea08a4a9-result.json",
+    "source_results_dir": "reports/md5-departments-valid-parent-evidence-20261106",
+    "environment": "http://192.168.6.160:28080",
+    "side_effects_verified": true
+  }
+}

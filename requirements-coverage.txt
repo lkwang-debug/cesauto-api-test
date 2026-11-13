@@ -1,0 +1,5 @@
+# Additional dependency for parsing chat-export PDF files.
+beautifulsoup4>=4.12,<5
+pypdf>=6,<7
+# Optional read-only deployment version verification utility.
+paramiko>=3,<5

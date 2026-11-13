@@ -1,20 +1,63 @@
-# Reports and results
-reports/
-allure-results/
-*.json
-!data/*.json
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Logs
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+venv_*/
+
+# Test reports and logs
+reports/
+allure-results*/
+allure-report*/
+allure_results*/
+allure_report*/
 logs/
+log/
 *.log
 
-# Python cache
-__pycache__/
-*.pyc
+# Build output
+build/
+dist/
+*.egg-info/
+*.o
+*.obj
 
-# IDE
-.vscode/
+# IDE and local tools
 .idea/
-
-# Claude
+.vscode/
 .claude/
+.codex-temp/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+data/config.ini
+data/config.dat
+data/database_config.ini
+_hst160/
+assets/desktop_recording/document/*
+assets/desktop_recording/video/*
+*.inspect.ndjson
+
+# Temporary and OS files
+*.tmp
+*.temp
+*.bak
+*.bak_*
+*.backup_*
+*.swp
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

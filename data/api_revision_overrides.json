@@ -1,0 +1,1864 @@
+{
+  "cases": {
+    "R04_040_01": {
+      "depends": [],
+      "controlled_delete": true,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "独立可删除样本、文件存在性及同组前置依赖；不复用已耗尽group"
+    },
+    "U10_070": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "4.40变更：同批更新已有用户；覆盖meetingRole=3和2，验证无重复账号",
+      "design": "场景法/批量更新与角色覆盖",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_070两个已有用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_update70_admin}",
+                "nickName": "70原管理员",
+                "password": "U1070OldPass9",
+                "userStatus": 1,
+                "departId": "${v440_update_org_a}",
+                "publicData": {
+                  "userType": 1
+                },
+                "privateData": {
+                  "streams": [
+                    {
+                      "name": "原始摄像头",
+                      "addr": "rtsp://192.0.2.20:554/original"
+                    }
+                  ]
+                }
+              },
+              {
+                "userName": "${v440_u10_update70_attendee}",
+                "nickName": "70原参会人",
+                "password": "U1070OldPass9",
+                "userStatus": 1,
+                "departId": "${v440_update_org_b}",
+                "publicData": {
+                  "userType": 2
+                },
+                "privateData": {
+                  "streams": [
+                    {
+                      "name": "原始摄像头",
+                      "addr": "rtsp://192.0.2.20:554/original"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "snapshots": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update70_admin}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_070_a_id": "$.data.records[0].userId",
+            "v440_u10_070_a_password": "$.data.records[0].password",
+            "v440_u10_070_a_display": "$.data.records[0].displayName",
+            "v440_u10_070_a_depart": "$.data.records[0].departId",
+            "v440_u10_070_a_private": "$.data.records[0].privateData",
+            "v440_u10_070_a_public": "$.data.records[0].publicData"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update70_attendee}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_070_b_id": "$.data.records[0].userId",
+            "v440_u10_070_b_password": "$.data.records[0].password",
+            "v440_u10_070_b_display": "$.data.records[0].displayName",
+            "v440_u10_070_b_depart": "$.data.records[0].departId",
+            "v440_u10_070_b_private": "$.data.records[0].privateData",
+            "v440_u10_070_b_public": "$.data.records[0].publicData"
+          }
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update70_admin}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update70_admin}",
+                "$.userId": "${v440_u10_070_a_id}",
+                "$.displayName": "70新管理员",
+                "$.password": "1347FCCE15BA89A0E95E1052A38F8EF0",
+                "$.departId": "${v440_update_org_b}",
+                "$.publicData.userType": 3,
+                "$.privateData": {
+                  "op": "equals",
+                  "value": {
+                    "streams": [
+                      {
+                        "name": "70管理员流",
+                        "addr": "rtsp://192.0.2.31:554/u70a"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update70_attendee}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update70_attendee}",
+                "$.userId": "${v440_u10_070_b_id}",
+                "$.displayName": "70新参会人",
+                "$.password": "E57E17FC2193F853527A5BD6FD13F193",
+                "$.departId": "${v440_update_org_a}",
+                "$.publicData.userType": 4,
+                "$.privateData": {
+                  "op": "equals",
+                  "value": {
+                    "streams": [
+                      {
+                        "name": "70参会人流",
+                        "addr": "rtsp://192.0.2.32:554/u70b"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update70_admin}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update70_attendee}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_update70_admin": "u10u70a${v440_run}",
+        "v440_u10_update70_attendee": "u10u70b${v440_run}"
+      },
+      "prepare_update_departments": true
+    },
+    "U10_035": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users",
+            "message": "不能为空"
+          }
+        ]
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "9003",
+          "$.msg": "非法的数据格式，参数没有经过校验",
+          "$.data": [
+            {
+              "field": "users",
+              "message": "不能为空"
+            }
+          ]
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "R04_026": {
+      "depends": [],
+      "task_source": 1,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "4.40系列从配置会议室动态取得groupId；任务状态按小版本分支验证"
+    },
+    "R04_040": {
+      "depends": [],
+      "controlled_delete": true,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "独立可删除样本、文件存在性及同组前置依赖；不复用已耗尽group"
+    },
+    "R04_039": {
+      "depends": [],
+      "controlled_delete": true,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "独立可删除样本、文件存在性及同组前置依赖；不复用已耗尽group"
+    },
+    "U10_069": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "4.40变更：user/batch支持已有用户更新；验证ID不变、字段更新、授权和对照会议不受影响",
+      "design": "场景法/状态保持",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_069已有用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_update69}",
+                "nickName": "更新前昵称",
+                "password": "U10OldPass9",
+                "passwordType": 0,
+                "userStatus": 1,
+                "departId": "${v440_update_org_a}",
+                "publicData": {
+                  "userType": 1
+                },
+                "privateData": {
+                  "streams": [
+                    {
+                      "name": "原始摄像头",
+                      "addr": "rtsp://192.0.2.20:554/original"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "准备U10_069对照会议授权",
+          "method": "POST",
+          "path": "/api/v1/room/authUser",
+          "data": {
+            "roomId": "${v440_other_room_id}",
+            "authType": "1",
+            "roomUserStr": "${v440_u10_update69},2"
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "snapshots": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update69}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_069_id": "$.data.records[0].userId",
+            "v440_u10_069_password": "$.data.records[0].password",
+            "v440_u10_069_display": "$.data.records[0].displayName",
+            "v440_u10_069_depart": "$.data.records[0].departId",
+            "v440_u10_069_private": "$.data.records[0].privateData",
+            "v440_u10_069_public": "$.data.records[0].publicData"
+          }
+        }
+      ],
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_069_other_before",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update69}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "U10_069对照会议授权保持",
+          "snapshot": "${v440_u10_069_other_before}",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update69}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update69}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update69}",
+                "$.userId": "${v440_u10_069_id}",
+                "$.displayName": "更新后昵称",
+                "$.password": "4C8DECDF00C665458DDF48243038372E",
+                "$.departId": "${v440_update_org_b}",
+                "$.publicData": {
+                  "op": "equals",
+                  "value": {
+                    "userType": 4
+                  }
+                },
+                "$.privateData": {
+                  "op": "equals",
+                  "value": {
+                    "streams": [
+                      {
+                        "name": "更新后摄像头",
+                        "addr": "rtsp://192.0.2.30:554/updated"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update69}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update69}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_other_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_update69": "u10u69${v440_run}"
+      },
+      "prepare_update_departments": true
+    },
+    "R04_040_02": {
+      "depends": [
+        "R04_040_01"
+      ],
+      "controlled_delete": true,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "独立可删除样本、文件存在性及同组前置依赖；不复用已耗尽group"
+    },
+    "R04_024": {
+      "depends": [],
+      "task_source": 1,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "4.40系列从配置会议室动态取得groupId；任务状态按小版本分支验证"
+    },
+    "U09_014": {
+      "depends": [],
+      "basis": "仅校验此4路请求实际返回的1027数据格式错误；数量边界及未创建用户由U09_047验证",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/add",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "after": [],
+      "blocked": "",
+      "assertions": {
+        "$.code": "1027",
+        "$.msg": "privateData或者publicData数据格式错误",
+        "$.data": null
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "1027",
+          "$.msg": "privateData或者publicData数据格式错误",
+          "$.data": null
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "R04_025": {
+      "depends": [],
+      "task_source": 1,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "4.40系列从配置会议室动态取得groupId；任务状态按小版本分支验证"
+    },
+    "U10_075": {
+      "depends": [
+        "U10_074"
+      ],
+      "basis": "重复清除不删除用户且不影响其他会议授权",
+      "design": "场景法/幂等性与隔离",
+      "endpoint": "POST /api/v1/room/authUser",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_clear75_before",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ]
+        },
+        {
+          "name": "v440_u10_clear75_other_before",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "U10_075目标会议仍为空",
+          "snapshot": "${v440_u10_clear75_before}",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "label": "U10_075对照会议授权保持",
+          "snapshot": "${v440_u10_clear75_other_before}",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_clear74_a}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "includes",
+              "match": {
+                "$.userName": "${v440_u10_clear74_a}"
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_clear74_b}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "includes",
+              "match": {
+                "$.userName": "${v440_u10_clear74_b}"
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_a}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "excludes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_b}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "excludes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_a}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_other_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "full_authorization_check": true
+    },
+    "dept_440_069": {
+      "depends": [],
+      "basis": "协议明确",
+      "design": "边界值分析/场景法",
+      "endpoint": "PUT /api/v1/departments/third/root",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "root_update": true,
+      "department_action": "root_code_update"
+    },
+    "U10_073": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "场景法/部分失败与副作用观察",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_073已有用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_update73_existing}",
+                "nickName": "73原用户",
+                "password": "U1073OldPass9",
+                "userStatus": 1,
+                "departId": 1
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "verify_after_on_failure": true,
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update73_existing}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userId": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_id}"
+                },
+                "$.password": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_password}"
+                },
+                "$.displayName": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_display}"
+                },
+                "$.departId": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_depart}"
+                },
+                "$.privateData": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_private}"
+                },
+                "$.publicData": {
+                  "op": "equals",
+                  "value": "${v440_u10_073_public}"
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update73_bad}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": [],
+            "$.data.total": 0
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update73_existing}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "excludes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_update73_existing": "u10u73e${v440_run}",
+        "v440_u10_update73_bad": "u10u73b${v440_run}"
+      },
+      "snapshots": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "u10u73e${v440_run}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_073_id": "$.data.records[0].userId",
+            "v440_u10_073_password": "$.data.records[0].password",
+            "v440_u10_073_display": "$.data.records[0].displayName",
+            "v440_u10_073_depart": "$.data.records[0].departId",
+            "v440_u10_073_private": "$.data.records[0].privateData",
+            "v440_u10_073_public": "$.data.records[0].publicData"
+          }
+        }
+      ],
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_073_auth_before",
+          "room": "${v440_room_id}",
+          "users": [
+            "u10u73e${v440_run}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "整批拒绝授权保持",
+          "snapshot": "${v440_u10_073_auth_before}",
+          "room": "${v440_room_id}",
+          "users": [
+            "u10u73e${v440_run}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "assertions": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users[1].password",
+            "message": "密码长度必须位于8-32之间，支持全角字符，数字、字母、特殊符号；由数字、字母等混合组成。"
+          }
+        ]
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "9003",
+          "$.msg": "非法的数据格式，参数没有经过校验",
+          "$.data": [
+            {
+              "field": "users[1].password",
+              "message": "密码长度必须位于8-32之间，支持全角字符，数字、字母、特殊符号；由数字、字母等混合组成。"
+            }
+          ]
+        }
+      }
+    },
+    "R04_012": {
+      "depends": [],
+      "basis": "既有用例维护，按用户确认支持type=4",
+      "design": "场景法",
+      "source": "用户确认",
+      "assertions": {
+        "$.code": "0",
+        "$.msg": "contains:SUCCESS",
+        "$.data.records": {
+          "op": "all",
+          "nonempty": true,
+          "rules": {
+            "$.roomId": "${record_summary_room_id_type1}",
+            "$.type": 1,
+            "$.groupId": "not_null",
+            "$.durationSeconds": {
+              "op": "type",
+              "value": "integer"
+            }
+          }
+        }
+      },
+      "page_contract": true,
+      "record_type_config": 1
+    },
+    "R05_035": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "DELETE /api/v1/room/record-summaries/records",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "4021",
+        "$.msg": "录制任务ID不能为空",
+        "$.data": null
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "4021",
+          "$.msg": "录制任务ID不能为空",
+          "$.data": null
+        }
+      },
+      "rejection_state_check": "record",
+      "verify_after_on_failure": true
+    },
+    "U09_012": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/add",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "after": [],
+      "blocked": "",
+      "assertions": {
+        "$.code": "1027",
+        "$.msg": "privateData或者publicData数据格式错误",
+        "$.data": null
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "1027",
+          "$.msg": "privateData或者publicData数据格式错误",
+          "$.data": null
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "U10_038": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": null
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "9003",
+          "$.msg": "非法的数据格式，参数没有经过校验",
+          "$.data": null
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "dept_440_001": {
+      "depends": [],
+      "basis": "查询实际根部门；已有编码直接复用，缺失时按4.40.1通过PUT /departments/third?code=编码且不传parentCode初始化并反查ID、名称及完整层级；无需手工修改数据库",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/department/list",
+      "source": "用户提供2026-11-05版创建/修改第三方部门文档",
+      "paginate": true,
+      "find": {
+        "parentDepartId": 0
+      },
+      "department_action": "root_read",
+      "initialize_missing_root_code": true,
+      "http_status": 200
+    },
+    "U10_071": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "4.40变更：同批区分已有用户更新和新用户创建",
+      "design": "场景法/新增与更新混合",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_071已有用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_update71_existing}",
+                "nickName": "71原用户",
+                "password": "U1071OldPass9",
+                "userStatus": 1,
+                "departId": "${v440_update_org_a}",
+                "publicData": {
+                  "userType": 1
+                },
+                "privateData": {
+                  "streams": [
+                    {
+                      "name": "原始摄像头",
+                      "addr": "rtsp://192.0.2.20:554/original"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "准备U10_071已有用户对照会议授权",
+          "method": "POST",
+          "path": "/api/v1/room/authUser",
+          "data": {
+            "roomId": "${v440_other_room_id}",
+            "authType": "1",
+            "roomUserStr": "${v440_u10_update71_existing},2"
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "snapshots": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update71_existing}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_071_id": "$.data.records[0].userId",
+            "v440_u10_071_password": "$.data.records[0].password",
+            "v440_u10_071_display": "$.data.records[0].displayName",
+            "v440_u10_071_depart": "$.data.records[0].departId",
+            "v440_u10_071_private": "$.data.records[0].privateData",
+            "v440_u10_071_public": "$.data.records[0].publicData"
+          }
+        }
+      ],
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_071_other_before",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update71_existing}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "U10_071已有用户对照会议授权保持",
+          "snapshot": "${v440_u10_071_other_before}",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update71_existing}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update71_existing}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update71_existing}",
+                "$.userId": "${v440_u10_071_id}",
+                "$.displayName": "71更新用户",
+                "$.password": "BE529FD9B029D3ACBC09A2294D89024F",
+                "$.departId": "${v440_u10_071_depart}",
+                "$.publicData": {
+                  "op": "equals",
+                  "value": "${v440_u10_071_public}"
+                },
+                "$.privateData": {
+                  "op": "equals",
+                  "value": "${v440_u10_071_private}"
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update71_new}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update71_new}",
+                "$.displayName": "71新用户"
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update71_existing}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update71_new}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update71_existing}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_other_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_update71_existing": "u10u71e${v440_run}",
+        "v440_u10_update71_new": "u10u71n${v440_run}"
+      },
+      "prepare_update_departments": true
+    },
+    "U10_074": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "4.40变更：room/authUser支持authType=0且roomUserStr为空时清空整室授权",
+      "design": "场景法/授权集合差异",
+      "endpoint": "POST /api/v1/room/authUser",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_074清权用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_clear74_a}",
+                "password": "U1074Pass9",
+                "userStatus": 1
+              },
+              {
+                "userName": "${v440_u10_clear74_b}",
+                "password": "U1074Pass9",
+                "userStatus": 1
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "建立U10_074目标会议授权",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "roomId": "${v440_room_id}",
+            "users": [
+              {
+                "userName": "${v440_u10_clear74_a}",
+                "userStatus": 1,
+                "meetingRole": 2
+              },
+              {
+                "userName": "${v440_u10_clear74_b}",
+                "userStatus": 1,
+                "meetingRole": 3
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "建立U10_074对照会议授权",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "roomId": "${v440_other_room_id}",
+            "users": [
+              {
+                "userName": "${v440_u10_clear74_a}",
+                "userStatus": 1,
+                "meetingRole": 2
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_clear74_before",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ]
+        },
+        {
+          "name": "v440_u10_clear74_other_before",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "U10_074目标会议授权全部清除",
+          "snapshot": "${v440_u10_clear74_before}",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ],
+          "added": [],
+          "removed": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ]
+        },
+        {
+          "label": "U10_074对照会议授权保持",
+          "snapshot": "${v440_u10_clear74_other_before}",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_clear74_a}",
+            "${v440_u10_clear74_b}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_clear74_a}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "includes",
+              "match": {
+                "$.userName": "${v440_u10_clear74_a}"
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_clear74_b}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "includes",
+              "match": {
+                "$.userName": "${v440_u10_clear74_b}"
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_a}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "excludes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_b}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "excludes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_clear74_a}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_other_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_clear74_a": "u10c74a${v440_run}",
+        "v440_u10_clear74_b": "u10c74b${v440_run}"
+      },
+      "full_authorization_check": true
+    },
+    "U10_037": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users",
+            "message": "不能为空"
+          }
+        ]
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "9003",
+          "$.msg": "非法的数据格式，参数没有经过校验",
+          "$.data": [
+            {
+              "field": "users",
+              "message": "不能为空"
+            }
+          ]
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "U10_031": {
+      "depends": [
+        "S28_001",
+        "S28_002"
+      ],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "meetingRole",
+            "message": "传入会议室ID时用户会议室角色不能为空"
+          }
+        ]
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "9003",
+          "$.msg": "非法的数据格式，参数没有经过校验",
+          "$.data": [
+            {
+              "field": "meetingRole",
+              "message": "传入会议室ID时用户会议室角色不能为空"
+            }
+          ]
+        }
+      },
+      "rejection_state_check": "user",
+      "verify_after_on_failure": true
+    },
+    "R05_032": {
+      "depends": [],
+      "basis": "协议约束明确，精确错误码待确认",
+      "design": "等价类划分",
+      "endpoint": "DELETE /api/v1/room/record-summaries",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "assertions": {
+        "$.code": "4021",
+        "$.msg": "录制与纪要ID不能为空",
+        "$.data": null
+      },
+      "revision_assertions": {
+        "4.40.1": {
+          "$.code": "4021",
+          "$.msg": "录制与纪要ID不能为空",
+          "$.data": null
+        }
+      },
+      "rejection_state_check": "record",
+      "verify_after_on_failure": true
+    },
+    "U10_072": {
+      "depends": [],
+      "basis": "4.40变更：不传roomId只更新已有用户，原会议授权集合保持不变",
+      "design": "场景法/用户更新与授权解耦",
+      "endpoint": "POST /api/v1/user/batch",
+      "source": "4.40.0api.html / 4.40.0-对外接口改动内容.xlsx",
+      "setup": [
+        {
+          "title": "准备U10_072已有用户",
+          "method": "POST",
+          "path": "/api/v1/user/batch",
+          "data": {
+            "users": [
+              {
+                "userName": "${v440_u10_update72}",
+                "nickName": "72原用户",
+                "password": "U1072OldPass9",
+                "userStatus": 1,
+                "departId": "${v440_update_org_a}",
+                "publicData": {
+                  "userType": 1
+                },
+                "privateData": {
+                  "streams": [
+                    {
+                      "name": "原始摄像头",
+                      "addr": "rtsp://192.0.2.20:554/original"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "准备U10_072目标会议授权",
+          "method": "POST",
+          "path": "/api/v1/room/authUser",
+          "data": {
+            "roomId": "${v440_room_id}",
+            "authType": "1",
+            "roomUserStr": "${v440_u10_update72},2"
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        },
+        {
+          "title": "准备U10_072对照会议授权",
+          "method": "POST",
+          "path": "/api/v1/room/authUser",
+          "data": {
+            "roomId": "${v440_other_room_id}",
+            "authType": "1",
+            "roomUserStr": "${v440_u10_update72},2"
+          },
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS"
+          }
+        }
+      ],
+      "snapshots": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update72}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "extract": {
+            "v440_u10_072_id": "$.data.records[0].userId",
+            "v440_u10_072_password": "$.data.records[0].password",
+            "v440_u10_072_display": "$.data.records[0].displayName",
+            "v440_u10_072_depart": "$.data.records[0].departId",
+            "v440_u10_072_private": "$.data.records[0].privateData",
+            "v440_u10_072_public": "$.data.records[0].publicData"
+          }
+        }
+      ],
+      "auth_set_snapshots": [
+        {
+          "name": "v440_u10_072_room_before",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_update72}"
+          ]
+        },
+        {
+          "name": "v440_u10_072_other_before",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update72}"
+          ]
+        }
+      ],
+      "auth_set_checks": [
+        {
+          "label": "U10_072目标会议授权保持",
+          "snapshot": "${v440_u10_072_room_before}",
+          "room": "${v440_room_id}",
+          "users": [
+            "${v440_u10_update72}"
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "label": "U10_072对照会议授权保持",
+          "snapshot": "${v440_u10_072_other_before}",
+          "room": "${v440_other_room_id}",
+          "users": [
+            "${v440_u10_update72}"
+          ],
+          "added": [],
+          "removed": []
+        }
+      ],
+      "after": [
+        {
+          "method": "POST",
+          "path": "/api/v1/user/list",
+          "data": {
+            "searchKey": "${v440_u10_update72}",
+            "searchType": "1"
+          },
+          "paginate": true,
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data.records": {
+              "op": "all",
+              "nonempty": true,
+              "rules": {
+                "$.userName": "${v440_u10_update72}",
+                "$.userId": "${v440_u10_072_id}",
+                "$.displayName": "72仅资料更新",
+                "$.publicData.userType": 2,
+                "$.departId": "${v440_u10_072_depart}",
+                "$.privateData": {
+                  "op": "equals",
+                  "value": "${v440_u10_072_private}"
+                }
+              }
+            },
+            "$.data.total": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update72}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_room_id}"
+              }
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/room/roomList/${v440_u10_update72}",
+          "data": {},
+          "assert": {
+            "$.code": "0",
+            "$.msg": "contains:SUCCESS",
+            "$.data": {
+              "op": "includes",
+              "match": {
+                "$.roomId": "${v440_other_room_id}"
+              }
+            }
+          }
+        }
+      ],
+      "seed": {
+        "v440_u10_update72": "u10u72${v440_run}"
+      },
+      "prepare_update_departments": true
+    },
+    "R04_040_04": {
+      "depends": [
+        "R04_040_02"
+      ],
+      "requires_record_delete": true,
+      "runtime_kind": "revision",
+      "runtime_from": "4.40.0",
+      "basis": "删除后反查必须跟随真实删除开关，并等待同一group删除成功；不重新选择样本"
+    }
+  },
+  "patches": [
+    {
+      "id": "dept_440_066",
+      "sheet": "组织管理",
+      "column": "J",
+      "value": "否"
+    },
+    {
+      "id": "U10_069",
+      "sheet": "用户管理",
+      "column": "F",
+      "value": {
+        "roomId": "${v440_room_id}",
+        "users": [
+          {
+            "userName": "${v440_u10_update69}",
+            "nickName": "更新后昵称",
+            "password": "U10NewPass9",
+            "passwordType": 0,
+            "userStatus": 1,
+            "departId": "${v440_update_org_b}",
+            "meetingRole": 2,
+            "publicData": {
+              "userType": 4
+            },
+            "privateData": {
+              "streams": [
+                {
+                  "name": "更新后摄像头",
+                  "addr": "rtsp://192.0.2.30:554/updated"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "U10_070",
+      "sheet": "用户管理",
+      "column": "F",
+      "value": {
+        "roomId": "${v440_room_id}",
+        "users": [
+          {
+            "userName": "${v440_u10_update70_admin}",
+            "nickName": "70新管理员",
+            "password": "1347fcce15ba89a0e95e1052a38f8ef0",
+            "userStatus": 1,
+            "departId": "${v440_update_org_b}",
+            "meetingRole": 3,
+            "publicData": {
+              "userType": 3
+            },
+            "privateData": {
+              "streams": [
+                {
+                  "name": "70管理员流",
+                  "addr": "rtsp://192.0.2.31:554/u70a"
+                }
+              ]
+            },
+            "passwordType": 1
+          },
+          {
+            "userName": "${v440_u10_update70_attendee}",
+            "nickName": "70新参会人",
+            "password": "U1070NewAttendee9",
+            "userStatus": 1,
+            "departId": "${v440_update_org_a}",
+            "meetingRole": 2,
+            "publicData": {
+              "userType": 4
+            },
+            "privateData": {
+              "streams": [
+                {
+                  "name": "70参会人流",
+                  "addr": "rtsp://192.0.2.32:554/u70b"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "U10_071",
+      "sheet": "用户管理",
+      "column": "F",
+      "value": {
+        "roomId": "${v440_room_id}",
+        "users": [
+          {
+            "userName": "${v440_u10_update71_existing}",
+            "nickName": "71更新用户",
+            "password": "U1071NewPass9",
+            "userStatus": 1,
+            "meetingRole": 3
+          },
+          {
+            "userName": "${v440_u10_update71_new}",
+            "nickName": "71新用户",
+            "password": "U1071CreatePass9",
+            "userStatus": 1,
+            "departId": 1,
+            "meetingRole": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "U10_072",
+      "sheet": "用户管理",
+      "column": "F",
+      "value": {
+        "users": [
+          {
+            "userName": "${v440_u10_update72}",
+            "nickName": "72仅资料更新",
+            "password": "U1072NewPass9",
+            "userStatus": 1,
+            "publicData": {
+              "userType": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "U09_014",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "1027",
+        "$.msg": "privateData或者publicData数据格式错误",
+        "$.data": null
+      }
+    },
+    {
+      "id": "R05_035",
+      "sheet": "录制管理",
+      "column": "H",
+      "value": {
+        "$.code": "4021",
+        "$.msg": "录制任务ID不能为空",
+        "$.data": null
+      }
+    },
+    {
+      "id": "U10_038",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": null
+      }
+    },
+    {
+      "id": "U10_073",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users[1].password",
+            "message": "密码长度必须位于8-32之间，支持全角字符，数字、字母、特殊符号；由数字、字母等混合组成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U10_037",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users",
+            "message": "不能为空"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U09_012",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "1027",
+        "$.msg": "privateData或者publicData数据格式错误",
+        "$.data": null
+      }
+    },
+    {
+      "id": "U10_031",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "meetingRole",
+            "message": "传入会议室ID时用户会议室角色不能为空"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R05_032",
+      "sheet": "录制管理",
+      "column": "H",
+      "value": {
+        "$.code": "4021",
+        "$.msg": "录制与纪要ID不能为空",
+        "$.data": null
+      }
+    },
+    {
+      "id": "U10_035",
+      "sheet": "用户管理",
+      "column": "H",
+      "value": {
+        "$.code": "9003",
+        "$.msg": "非法的数据格式，参数没有经过校验",
+        "$.data": [
+          {
+            "field": "users",
+            "message": "不能为空"
+          }
+        ]
+      }
+    }
+  ]
+}
